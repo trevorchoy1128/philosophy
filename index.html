@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>思辨之路：哲學自學課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a serious, patient teacher; a real course, quiet and exact, generous with ideas
+   IDEA: an ink star chart of thought — every philosopher a star, every lesson a line you learn to trace
+   PICTURE: a large ink-black constellation map, West above the axis of time, East below, influence drawn as fine curves, seal-red stars for what you've learned
+   COLOUR and TYPE: white paper, sumi ink, one seal-vermilion accent; Noto Serif TC for titles and source texts, Noto Sans TC for reading
+   LAYOUT: sticky top bar; home = ink hero map + six unit cards; lesson = side syllabus + 720px reading column; star map, timeline, glossary, notes as their own views */
+:root{color-scheme:light dark;--paper:light-dark(#fdfdfb,#131210);--ink:light-dark(#1a1814,#ece8df);--soft:light-dark(#6a655b,#a39d91);--line:light-dark(#e7e3da,#2c2a26);--wash:light-dark(#f3f1eb,#1c1b18);--red:light-dark(#c2311d,#ec5d43);--night:#14120f;--moon:#f2eee4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.25;text-wrap:balance}
+h1,h2,h3{margin:0 0 .5em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:80px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px;padding:0 max(5vw,16px);min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.seal{width:32px;height:32px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:center;font:900 15px/1 "Noto Serif TC",serif}
+.logo b{font:900 19px "Noto Serif TC",serif;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1}
+.top nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-size:15px;white-space:nowrap;color:var(--soft)}
+.top nav a:hover{color:var(--ink);background:var(--wash)}.top nav a.on{color:var(--ink);font-weight:700}
+.pill{flex:none;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);white-space:nowrap}
+.pill i{width:72px;height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:block}
+.pill i b{display:block;height:100%;background:var(--red);width:0;transition:width .6s}
+@media(max-width:720px){.logo b{display:none}.pill i{display:none}}
+</style>
+<header class="top"><div class="in">
+  <a class="logo" href="#home"><span class="seal">思</span><b>思辨之路</b></a>
+  <nav class="scroll" id="nav" aria-label="主選單">
+    <a href="#home" data-r="home">課程</a><a href="#stars" data-r="stars">思想星圖</a><a href="#timeline" data-r="timeline">時間線</a><a href="#glossary" data-r="glossary">詞彙溫習</a><a href="#notes" data-r="notes">我的筆記</a>
+  </nav>
+  <div class="pill"><i><b id="pb"></b></i><span id="pt">0 / 0</span></div>
+</div></header>
+
+<main id="app"><div class="band wrap"><p class="soft">課程載入中……</p></div></main>
+
+<style>
+/* hero + star map */
+.hero{background:var(--night);color:var(--moon)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,3.7vw,48px);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;color:#ff7b62}
+.hero p{color:#c9c3b6;font-size:17px;max-width:40ch}
+.stats{display:flex;gap:26px;margin:20px 0 6px;flex-wrap:wrap}
+.stats div{font-size:13px;color:#a8a294}.stats b{display:block;font:900 30px/1.1 "Noto Serif TC",serif;color:var(--moon)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0}
+.btn.p{background:var(--red);color:#fff}.btn.g{border:1px solid #4a463e;color:var(--moon);background:transparent}
+.hero .fig{min-height:clamp(320px,40vw,480px)}
+.starfig text{font-family:"Noto Sans TC",sans-serif}
+.starhint{font-size:13px;color:#8f897c;margin-top:8px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+/* units */
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.unit{border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;background:var(--paper);display:flex;flex-direction:column}
+.unit .hd{display:flex;gap:14px;align-items:baseline}
+.unit .n{font:900 44px/1 "Noto Serif TC",serif;color:var(--red);flex:none}
+.unit h3{font-size:22px;margin:0}.unit .d{color:var(--soft);font-size:15px;margin:10px 0 12px}
+.unit ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+.unit li a{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
+.unit li a:hover{color:var(--red)}
+.tick{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.tick.on{background:var(--red);border-color:var(--red)}
+.meter{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:auto}.meter b{display:block;height:100%;background:var(--red)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-h h2{font-size:clamp(28px,3.4vw,38px);margin:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.how div{border-top:2px solid var(--ink);padding-top:12px}.how b{font:700 18px "Noto Serif TC",serif;display:block;margin-bottom:4px}
+.daily{background:var(--wash)}
+.daily .q{font:700 clamp(22px,3vw,30px)/1.45 "Noto Serif TC",serif;max-width:32ch;margin:6px 0 10px}
+</style>
+
+<style>
+/* lesson */
+.lesson{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(24px,4vw,56px);max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px) 80px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14.5px;padding-right:6px}
+.side details{border-bottom:1px solid var(--line);padding:6px 0}
+.side summary{cursor:pointer;font-weight:700;padding:6px 0;list-style:none;display:flex;gap:8px}
+.side summary span{color:var(--red);font-family:"Noto Serif TC",serif}
+.side a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--soft);line-height:1.5}
+.side a:hover{background:var(--wash);color:var(--ink)}.side a.on{background:var(--wash);color:var(--ink);font-weight:700}
+.side .tick{width:15px;height:15px;font-size:9px}
+.art{max-width:740px}
+.crumb{font-size:14px;color:var(--soft)}.crumb a{text-decoration:none;color:var(--red)}
+.art h1{font-size:clamp(32px,4.4vw,46px);font-weight:900;margin:8px 0 6px}
+.art .sub{font:500 19px/1.5 "Noto Serif TC",serif;color:var(--soft);margin:0 0 14px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.meta b{color:var(--ink);font-weight:500}
+.hook{margin:30px 0;padding:24px 0 24px 22px;border-left:4px solid var(--red)}
+.hook small{display:block;font-size:13px;color:var(--red);font-weight:700;margin-bottom:4px}
+.hook p{font:700 clamp(21px,2.6vw,25px)/1.55 "Noto Serif TC",serif;margin:0}
+.art h2{font-size:26px;margin:44px 0 14px;font-weight:900}
+.art h2 .k{color:var(--red);font-size:15px;font-family:"Noto Sans TC",sans-serif;font-weight:700;display:block;margin-bottom:4px}
+.art p{margin:0 0 1.05em}.art ul,.art ol{padding-inline-start:1.3em}.art li{margin:.35em 0}
+.t{font-weight:700;border-bottom:2px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.src{position:relative;margin:30px 0;padding:28px clamp(18px,4vw,36px);background:var(--wash);border-radius:4px}
+.src::before{content:"原典";position:absolute;top:-12px;left:clamp(18px,4vw,36px);background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px}
+.src blockquote{margin:0;font:500 19px/1.95 "Noto Serif TC",serif}
+.src cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--soft)}
+.src .note{margin-top:12px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.arg{margin:30px 0;border:1px solid var(--line);border-radius:14px;padding:22px}
+.arg h3{font-size:18px;margin-bottom:14px}
+.prem{display:grid;gap:8px}
+.prem div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--wash)}
+.prem div i{font:700 14px "Noto Serif TC",serif;font-style:normal;color:var(--soft);padding-top:2px}
+.prem div.h{background:transparent;border:1px dashed var(--soft)}
+.down{display:flex;justify-content:center;padding:8px 0;color:var(--red);font-size:22px;line-height:1}
+.concl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700}
+.concl i{font:700 14px "Noto Serif TC",serif;font-style:normal;opacity:.7;padding-top:2px}
+.arg .note{font-size:15px;color:var(--soft);margin:14px 0 0}
+.obj{border-top:1px solid var(--line)}
+.obj details{border-bottom:1px solid var(--line)}
+.obj summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:8px}
+.obj summary::after{content:"+";color:var(--red);font-size:20px;line-height:1.4}.obj details[open] summary::after{content:"−"}
+.obj summary span{color:var(--red);font-size:14px;padding-top:2px}
+.obj .r{padding:0 0 16px 64px}.obj .r b{color:var(--red)}
+.think{background:var(--wash);border-radius:14px;padding:22px;margin:30px 0}
+.think h3{font-size:19px}
+.think label{display:block;font-weight:500;margin:16px 0 8px}
+.think textarea{width:100%;min-height:96px;font:16px/1.7 "Noto Sans TC",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.think .saved{font-size:12px;color:var(--soft);height:1em}
+.keys{border:2px solid var(--ink);border-radius:14px;padding:18px 22px;margin:30px 0}
+.keys h3{font-size:18px}.keys ul{margin:0}
+.quiz .q{margin:18px 0}.quiz .q>p{font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);text-align:start;line-height:1.5}
+.opts button:hover{border-color:var(--soft)}
+.opts button.ok{background:#1d7a46;border-color:#1d7a46;color:#fff}.opts button.no{background:var(--red);border-color:var(--red);color:#fff}
+.fb{font-size:15px;margin-top:8px;color:var(--soft)}
+.reads li small{color:var(--soft)}
+.done-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--red);background:transparent;font-weight:700;font-size:17px;margin:36px 0 18px}
+.done-btn.on{background:var(--red);color:#fff}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn a{border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;font-size:14px;color:var(--soft)}
+.pn a b{display:block;color:var(--ink);font-size:16px;font-family:"Noto Serif TC",serif}
+.pn a.n{text-align:end}.pn a:hover{border-color:var(--red)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.who button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:14px;min-height:36px}
+.who button:hover{border-color:var(--red);color:var(--red)}
+.mside{display:none}
+@media(max-width:900px){.lesson{grid-template-columns:1fr}.side{display:none}.mside{display:block;margin-bottom:10px}.mside summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.mside .side{display:block;position:static;max-height:none}}
+@media(max-width:560px){.obj .r{padding-left:0}.pn{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* other views */
+.page-h{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 10px}
+.page-h h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;margin:0 0 8px}
+.page-h p{max-width:62ch;color:var(--soft)}
+.bigmap{background:var(--night);color:var(--moon)}
+.bigmap .fig{min-height:clamp(480px,56vw,640px);min-width:940px}.bigmap .scroll{margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#a8a294;margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tl-era{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.tl-era h3{font-size:18px;color:var(--red);margin:0}.tl-era h3 small{display:block;color:var(--soft);font:400 13px "Noto Sans TC",sans-serif}
+.tl-col h4{display:none;margin:0 0 6px;font-size:13px;color:var(--soft)}
+.tl-p{display:block;width:100%;text-align:start;border:0;background:none;padding:8px 10px;border-radius:10px;line-height:1.55}
+.tl-p:hover{background:var(--wash)}.tl-p b{font-family:"Noto Serif TC",serif;font-size:17px}.tl-p span{color:var(--soft);font-size:13px;white-space:nowrap;margin-left:6px}.tl-p small{display:block;color:var(--soft);font-size:14px}
+.tl-head{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:18px;font-weight:700;padding-bottom:8px}
+@media(max-width:760px){.tl-era,.tl-head{grid-template-columns:1fr}.tl-head{display:none}.tl-col h4{display:block}}
+.gl-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.gl-tools input{flex:1 1 260px;min-height:48px;font-size:16px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:46px;padding:0 16px;border:0;background:transparent}.seg button.on{background:var(--ink);color:var(--paper)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px}
+.gl div{padding:14px 0;border-bottom:1px solid var(--line)}
+.gl dt{font:700 18px "Noto Serif TC",serif}.gl dt small{font:400 13px "Noto Sans TC",sans-serif;color:var(--soft);margin-left:6px}
+.gl dd{margin:4px 0 0;color:var(--soft);font-size:15px}.gl dd a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}
+.card{max-width:560px;margin:10px auto;perspective:1200px}
+.card .face{min-height:280px;border-radius:20px;padding:34px;display:grid;place-items:center;text-align:center;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:transform .5s;transform-style:preserve-3d;position:relative}
+.card .face.flip{transform:rotateY(180deg)}
+.card .fr,.card .bk{backface-visibility:hidden;-webkit-backface-visibility:hidden;grid-area:1/1}
+.card .bk{transform:rotateY(180deg)}
+.card .fr b{font:900 clamp(32px,6vw,46px) "Noto Serif TC",serif;display:block}.card .fr small{color:var(--soft)}
+.card .bk p{font-size:18px;margin:0}
+.card-ctl{display:flex;justify-content:center;gap:10px;margin:16px 0}
+.card-ctl button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.note-l{border-top:1px solid var(--line);padding:18px 0}
+.note-l h3{font-size:19px;margin:0 0 6px}.note-l h3 a{text-decoration:none}.note-l h3 a:hover{color:var(--red)}
+.note-l p.q{color:var(--soft);font-size:14px;margin:8px 0 2px}.note-l p.a{margin:0;white-space:pre-wrap}
+.empty{padding:40px 0;color:var(--soft)}
+/* person panel */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:40;display:none}
+.scrim.on{display:block}
+.pp{position:fixed;z-index:41;right:max(16px,3vw);bottom:max(16px,3vw);width:min(420px,calc(100vw - 32px));max-height:80vh;overflow:auto;background:var(--paper);border-radius:18px;padding:24px;box-shadow:0 20px 60px rgb(0 0 0/.35);display:none}
+.pp.on{display:block}
+.pp h3{font-size:28px;margin:0}.pp .y{color:var(--soft);font-size:14px}
+.pp .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--wash);font-size:20px}
+.pp ul{padding-inline-start:1.1em}.pp a{color:var(--red)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+</style>
+
+<div class="scrim" id="scrim"></div>
+<aside class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppn"></aside>
+<footer class="band"><div class="wrap">思辨之路 · 哲學自學課程。原典引文中，中國典籍引用原文；西方典籍為本站根據原著意譯，現代著作只作撮要。學習進度與筆記只儲存在你這個瀏覽器。</div></footer>
+
+<script src="data/u1.js"></script>
+<script src="data/u2.js"></script>
+<script src="data/u3.js"></script>
+<script src="data/u4.js"></script>
+<script src="data/u5.js"></script>
+<script src="data/u6.js"></script>
+<script src="data/extras.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NUM='壹貳參肆伍陸柒捌';
+const UNITS=(window.UNITS||[]).slice().sort((a,b)=>a.id-b.id);
+const PEOPLE=window.PEOPLE||[],EDGES=window.EDGES||[],GLOSS=window.GLOSS||[],ERAS=window.ERAS||[];
+const L=[];UNITS.forEach(u=>u.lessons.forEach((l,i)=>{l.u=u;l.i=i;L.push(l)}));
+const byId=Object.fromEntries(L.map(l=>[l.id,l]));
+const P=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
+L.forEach(l=>(l.people||[]).forEach(id=>{if(P[id])(P[id].ls=P[id].ls||[]).push(l.id)}));
+
+/* ---- state ---- */
+let S={done:[],notes:{},last:'',quiz:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sbzl-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sbzl-v1',JSON.stringify(S))}catch(e){}};
+const isDone=id=>S.done.includes(id);
+const progress=()=>{const n=S.done.filter(id=>byId[id]).length;$('#pb').style.width=(L.length?n/L.length*100:0)+'%';$('#pt').textContent=`${n} / ${L.length} 課`};
+
+/* ---- star map ---- */
+let ros=[];
+const xOf=(y,W,m)=>{const segs=[[-650,-250,.30],[-250,1550,.13],[1550,1880,.31],[1880,1975,.26]];let x=0;for(const[a,b,w]of segs){if(y<=b){return m+(x+(Math.max(y,a)-a)/(b-a)*w)*(W-2*m)}x+=w}return W-m};
+function drawStars(svg,compact){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const m=compact?16:28,fs=W<520?11:12.5,mid=H*.52;
+  const pos={},ps=PEOPLE.slice().sort((a,b)=>a.y-b.y),slot={},need={w:0,e:0},lane={w:[],e:[]};
+  for(const p of ps){const x=xOf(p.y,W,m),tw=((!compact||p.major)?p.n.length*fs:0)+16,L2=lane[p.r];
+    let s=L2.findIndex(end=>end<x-6);if(s<0)s=L2.length;L2[s]=x+tw;slot[p.id]=[x,s];need[p.r]=Math.max(need[p.r],s+1);}
+  const gap={w:Math.min(fs*2.6,(H*.40)/need.w),e:Math.min(fs*2.6,(H*.40)/need.e)};
+  for(const p of ps){const[x,s]=slot[p.id],g=gap[p.r];pos[p.id]={x,y:p.r=='w'?mid-26-s*g:mid+26+s*g,show:(!compact||p.major)&&g>=fs*1.25};}
+  const ticks=compact?[-500,0,1000,1600,1800,1950]:[-600,-500,-400,-300,0,500,1000,1500,1600,1700,1800,1900,1950];
+  const lab=y=>y<0?`前${-y}`:`${y}`;
+  let h=`<line x1="${m}" x2="${W-m}" y1="${mid}" y2="${mid}" stroke="#4a463e"/>`;
+  h+=ticks.map(t=>{const x=xOf(t,W,m);return `<line x1="${x}" x2="${x}" y1="${mid-4}" y2="${mid+4}" stroke="#6a655b"/><text x="${x}" y="${mid+(compact?0:0)-8}" fill="#7d776b" font-size="10.5" text-anchor="middle">${W<520&&compact&&t>1500&&t<1950?'':lab(t)}</text>`}).join('');
+  h+=`<text x="${m}" y="${compact?18:24}" fill="#8f897c" font-size="12">西方</text><text x="${m}" y="${H-(compact?8:12)}" fill="#8f897c" font-size="12">中國 · 印度</text>`;
+  h+=EDGES.map(([a,b])=>{const A=pos[a],B=pos[b];if(!A||!B)return'';const cx=(A.x+B.x)/2,cy=(A.y+B.y)/2-(Math.abs(B.x-A.x)*.18);
+    const cross=P[a].r!=P[b].r;return `<path d="M${A.x},${A.y} Q${cx},${cy} ${B.x},${B.y}" fill="none" stroke="${cross?'#ff7b62':'#5d584e'}" stroke-width="${cross?1.3:1}" ${cross?'stroke-dasharray="3 4"':''} opacity=".85"/>`}).join('');
+  h+=ps.map(p=>{const q=pos[p.id],d=(p.ls||[]).some(isDone),r=p.major?5.5:3.8;
+    return `<g class="star" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}" style="cursor:pointer"><circle cx="${q.x}" cy="${q.y}" r="${r+7}" fill="transparent"/>${p.major?`<circle cx="${q.x}" cy="${q.y}" r="${r+4}" fill="${d?'#ff7b62':'#f2eee4'}" opacity=".14"/>`:''}<circle cx="${q.x}" cy="${q.y}" r="${r}" fill="${d?'#ff7b62':'#f2eee4'}"/>${q.show?`<text x="${q.x+r+4}" y="${q.y+4}" font-size="${fs}" fill="${p.major?'#f2eee4':'#a8a294'}" ${p.major?'font-weight="700"':''}>${esc(p.n)}</text>`:''}<title>${esc(p.n)}</title></g>`}).join('');
+  svg.innerHTML=h;}
+function mountStars(svg,compact){const ro=new ResizeObserver(()=>drawStars(svg,compact));ro.observe(svg);ros.push(ro);
+  svg.addEventListener('click',e=>{const g=e.target.closest('.star');if(g)person(g.dataset.p)});
+  svg.addEventListener('keydown',e=>{const g=e.target.closest('.star');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();person(g.dataset.p)}});}
+
+/* ---- person panel ---- */
+let lastFocus=null;
+function person(id){const p=P[id];if(!p)return;lastFocus=document.activeElement;
+  const ls=(p.ls||[]).map(i=>byId[i]).filter(Boolean);
+  $('#pp').innerHTML=`<button class="x" aria-label="關閉">×</button><h3 id="ppn">${esc(p.n)}</h3><div class="y">${esc(p.en||'')} · ${esc(p.yr)}</div><p>${p.idea}</p>${p.work?`<p class="soft" style="font-size:15px">代表作：${p.work}</p>`:''}${ls.length?`<b>相關課堂</b><ul>${ls.map(l=>`<li><a href="#${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>`:''}`;
+  $('#pp').classList.add('on');$('#scrim').classList.add('on');$('#pp .x').focus();}
+const closeP=()=>{$('#pp').classList.remove('on');$('#scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+$('#scrim').addEventListener('click',closeP);$('#pp').addEventListener('click',e=>{if(e.target.closest('.x')||e.target.closest('a'))closeP()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(b)person(b.dataset.person)});
+
+/* ---- views ---- */
+const firstUndone=()=>L.find(l=>!isDone(l.id))||L[0];
+function home(){
+  const nx=byId[S.last]&&!isDone(S.last)?byId[S.last]:firstUndone();
+  const allQ=L.flatMap(l=>(l.think||[]).map(q=>[l,q]));const dq=allQ.length?allQ[Math.floor(Date.now()/864e5)%allQ.length]:null;
+  return `<section class="band hero"><div class="wrap">
+   <div><h1>從一個問題出發，<br>走到<em>哲學</em>的深處</h1>
+   <p>一套由淺入深的哲學自學課程。每一課都有原典選讀、論證拆解、反駁與回應，以及要你動筆的思考題。東西方並讀，從蘇格拉底到王陽明。</p>
+   <div class="stats"><div><b>${UNITS.length}</b>個單元</div><div><b>${L.length}</b>堂課</div><div><b>${PEOPLE.length}</b>位哲學家</div></div>
+   <div class="btns">${nx?`<a class="btn p" href="#${nx.id}">${S.done.length?'繼續：':'開始第一課：'}${esc(nx.title)} →</a>`:''}<a class="btn g" href="#stars">看思想星圖</a></div></div>
+   <div><div class="fig starfig" id="hs"><svg aria-label="哲學家思想星圖，點擊人物查看"></svg></div><div class="starhint">每一顆星是一位哲學家，連線代表思想的傳承或回應；橙色虛線是東西方的交會。已學過的會亮起紅色。</div></div>
+  </div></section>
+  <section class="band"><div class="wrap"><div class="sec-h"><h2>學習路線</h2><span class="soft">建議按次序學習；每課約 20–35 分鐘</span></div>
+   <div class="units">${UNITS.map((u,k)=>{const n=u.lessons.filter(l=>isDone(l.id)).length;return `<article class="unit"><div class="hd"><span class="n">${NUM[k]}</span><div><h3>${esc(u.title)}</h3><span class="soft" style="font-size:13px">${esc(u.level)} · ${u.lessons.length} 課</span></div></div><p class="d">${u.desc}</p><ol>${u.lessons.map(l=>`<li><a href="#${l.id}"><span class="tick ${isDone(l.id)?'on':''}">${isDone(l.id)?'✓':''}</span>${esc(l.title)}</a></li>`).join('')}</ol><div class="meter"><b style="width:${n/u.lessons.length*100}%"></b></div></article>`}).join('')}</div></div></section>
+  ${dq?`<section class="band daily"><div class="wrap"><span class="soft">今日一問 · 出自〈${esc(dq[0].title)}〉</span><p class="q">${dq[1]}</p><a class="btn p" href="#${dq[0].id}">去這一課寫下你的答案</a></div></section>`:''}
+  <section class="band"><div class="wrap"><div class="sec-h"><h2>怎樣用這個課程學得深</h2></div><div class="how">
+   <div><b>先讀引子，自己答一次</b>每課開頭有一條問題。讀正文之前先寫下你的直覺答案，學完再回看，你會清楚看到自己的轉變。</div>
+   <div><b>慢讀原典</b>原典是哲學家本人的話。讀兩次：第一次找結論，第二次找理由。</div>
+   <div><b>拆論證，再攻擊它</b>每課都把核心論證拆成前提和結論。試試找出你最不同意的那一條前提。</div>
+   <div><b>動筆寫</b>思考題的答案會自動保存在「我的筆記」。哲學是寫出來的，只在腦中想，很容易以為自己懂了。</div>
+  </div></div></section>`;}
+
+function lessonView(l){
+  S.last=l.id;save();
+  const k=UNITS.indexOf(l.u),prev=L[L.indexOf(l)-1],next=L[L.indexOf(l)+1];
+  const sideHTML=`<div class="side">${UNITS.map((u,j)=>`<details ${u===l.u?'open':''}><summary><span>${NUM[j]}</span>${esc(u.title)}</summary>${u.lessons.map(x=>`<a href="#${x.id}" class="${x===l?'on':''}"><span class="tick ${isDone(x.id)?'on':''}">${isDone(x.id)?'✓':''}</span>${esc(x.title)}</a>`).join('')}</details>`).join('')}</div>`;
+  const ppl=(l.people||[]).filter(id=>P[id]);
+  return `<div class="lesson">${sideHTML}<article class="art">
+   <details class="mside"><summary>☰ 課程目錄</summary>${sideHTML}</details>
+   <div class="crumb"><a href="#home">課程</a> · 單元${NUM[k]} ${esc(l.u.title)} · 第 ${l.i+1} 課</div>
+   <h1>${esc(l.title)}</h1><p class="sub">${l.sub||''}</p>
+   <div class="meta"><span>時間 <b>${esc(l.time||'25 分鐘')}</b></span><span>程度 <b>${esc(l.u.level)}</b></span>${ppl.length?`<span>人物 <b>${ppl.map(id=>P[id].n).join('、')}</b></span>`:''}</div>
+   <div class="hook"><small>先想一想</small><p>${l.hook}</p></div>
+   ${(l.body||[]).map(s=>`<h2>${s.k?`<span class="k">${s.k}</span>`:''}${s.h}</h2>${s.p.map(x=>x.startsWith('<')?x:`<p>${x}</p>`).join('')}`+(s.src?srcHTML(s.src):'')+(s.arg?argHTML(s.arg):'')).join('')}
+   ${l.src?srcHTML(l.src):''}${l.arg?argHTML(l.arg):''}
+   ${l.obj?`<h2><span class="k">批判</span>反駁與回應</h2><p>一個理論要經得起最強的反駁。逐條打開，先自己想想怎樣回應，再看答案。</p><div class="obj">${l.obj.map(([o,r],i)=>`<details><summary><span>反駁 ${i+1}</span>${o}</summary><div class="r"><b>回應：</b>${r}</div></details>`).join('')}</div>`:''}
+   ${l.keys?`<div class="keys"><h3>本課重點</h3><ul>${l.keys.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+   ${l.think?`<div class="think"><h3>停一停，寫下來</h3><p class="soft" style="font-size:15px;margin:0">答案會自動保存在這個瀏覽器的「我的筆記」。</p>${l.think.map((q,i)=>`<label for="n-${l.id}-${i}">${i+1}. ${q}</label><textarea id="n-${l.id}-${i}" data-n="${l.id}:${i}" placeholder="寫下你的想法和理由……">${esc(S.notes[l.id+':'+i]||'')}</textarea><div class="saved" data-s="${l.id}:${i}"></div>`).join('')}</div>`:''}
+   ${l.quiz?`<h2><span class="k">檢查理解</span>小測</h2><div class="quiz">${l.quiz.map(([q,o,a,w],i)=>`<div class="q" data-a="${a}" data-w="${esc(w)}"><p>${i+1}. ${q}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</div>`:''}
+   ${l.read?`<h2><span class="k">再走遠一點</span>延伸閱讀</h2><ul class="reads">${l.read.map(([t,d])=>`<li><b>${t}</b>${d?`<br><small>${d}</small>`:''}</li>`).join('')}</ul>`:''}
+   ${ppl.length?`<p class="soft" style="margin-top:28px;font-size:14px">本課人物（點擊查看）</p><div class="who">${ppl.map(id=>`<button data-person="${id}">${esc(P[id].n)}</button>`).join('')}</div>`:''}
+   <button class="done-btn ${isDone(l.id)?'on':''}" id="db">${isDone(l.id)?'✓ 已完成這一課':'完成這一課'}</button>
+   <nav class="pn">${prev?`<a href="#${prev.id}">← 上一課<b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a class="n" href="#${next.id}">下一課 →<b>${esc(next.title)}</b></a>`:''}</nav>
+  </article></div>`;}
+const srcHTML=s=>`<figure class="src"><blockquote>${s.q}</blockquote><cite>${s.c}</cite>${s.n?`<div class="note">${s.n}</div>`:''}</figure>`;
+const argHTML=a=>`<div class="arg"><h3>論證拆解：${a.t}</h3><div class="prem">${a.p.map((x,i)=>`<div class="${x.startsWith('*')?'h':''}"><i>P${i+1}</i><span>${x.replace(/^\*/,'')}${x.startsWith('*')?' <small class="soft">（隱藏前提）</small>':''}</span></div>`).join('')}</div><div class="down">↓</div><div class="concl"><i>結論</i><span>${a.c}</span></div>${a.n?`<p class="note">${a.n}</p>`:''}</div>`;
+
+function stars(){return `<div class="page-h"><h1>思想星圖</h1><p>橫軸是時間，上方是西方，下方是中國與印度。連線表示一位哲學家繼承、發展或反駁另一位。點擊任何一顆星，看他的核心思想和相關課堂。</p></div>
+ <section class="band bigmap"><div class="wrap"><div class="scroll"><div class="fig starfig" id="bs"><svg aria-label="完整思想星圖"></svg></div></div><p class="starhint" style="margin:6px 0 0">在手機上可以左右滑動星圖。</p>
+ <div class="legend"><span><i style="background:#f2eee4"></i>哲學家</span><span><i style="background:#ff7b62"></i>你已學過的人物</span><span>── 傳承或回應</span><span style="color:#ff7b62">- - - 東西方交會</span></div></div></section>`;}
+
+function timeline(){return `<div class="page-h"><h1>東西方哲學時間線</h1><p>同一時代，世界兩端的人在問相似的問題。點擊人物查看介紹。年份多為約數。</p></div>
+ <section class="band" style="padding-top:10px"><div class="wrap"><div class="tl-head"><span></span><span>西方</span><span>中國 · 印度</span></div>
+ ${ERAS.map(([nm,rng,a,b])=>{const inE=p=>p.y>=a&&p.y<b;const col=r=>PEOPLE.filter(p=>p.r==r&&inE(p)).sort((x,y)=>x.y-y.y).map(p=>`<button class="tl-p" data-person="${p.id}"><b>${esc(p.n)}</b><span>${esc(p.yr)}</span><small>${p.short||''}</small></button>`).join('')||'<span class="soft" style="padding:8px 10px;display:block;font-size:14px">（本課程未收錄）</span>';
+ return `<div class="tl-era"><h3>${nm}<small>${rng}</small></h3><div class="tl-col"><h4>西方</h4>${col('w')}</div><div class="tl-col"><h4>中國 · 印度</h4>${col('e')}</div></div>`}).join('')}</div></section>`;}
+
+let glMode='list',card=0,deck=[];
+function glossary(){return `<div class="page-h"><h1>詞彙溫習</h1><p>${GLOSS.length} 個核心概念。可以搜尋，也可以切換成溫習卡，自己考自己。</p></div>
+ <section class="band" style="padding-top:10px"><div class="wrap"><div class="gl-tools"><input id="gq" type="search" placeholder="搜尋：例如 先驗、良知、效益" aria-label="搜尋詞彙"><div class="seg"><button data-m="list" class="${glMode=='list'?'on':''}">列表</button><button data-m="card" class="${glMode=='card'?'on':''}">溫習卡</button></div></div><div id="gbox"></div></div></section>`;}
+function renderGloss(){const box=$('#gbox');if(!box)return;
+  if(glMode=='list'){const q=($('#gq').value||'').trim().toLowerCase();const f=GLOSS.filter(g=>!q||g.slice(0,3).join(' ').toLowerCase().includes(q));
+    box.innerHTML=f.length?`<dl class="gl">${f.map(([z,e,d,lid])=>`<div><dt>${esc(z)}<small>${esc(e)}</small></dt><dd>${esc(d)} ${lid&&byId[lid]?`<a href="#${lid}">→ ${esc(byId[lid].title)}</a>`:''}</dd></div>`).join('')}</dl>`:'<p class="empty">找不到這個詞，換個關鍵字試試。</p>';}
+  else{if(!deck.length){deck=GLOSS.map((_,i)=>i).sort(()=>Math.random()-.5);card=0}const g=GLOSS[deck[card%deck.length]];
+    box.innerHTML=`<div class="card"><div class="face" id="face" tabindex="0" role="button" aria-label="翻轉卡片"><div class="fr"><b>${esc(g[0])}</b><small>${esc(g[1])}<br><br>想一想它的意思，再點擊翻轉</small></div><div class="bk"><p>${esc(g[2])}</p></div></div></div><div class="card-ctl"><button id="cp">← 上一張</button><span class="soft" style="align-self:center">${card%deck.length+1} / ${deck.length}</span><button id="cn">下一張 →</button></div>`;
+    const flip=()=>$('#face').classList.toggle('flip');$('#face').addEventListener('click',flip);$('#face').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();flip()}});
+    $('#cp').addEventListener('click',()=>{card=(card-1+deck.length)%deck.length;renderGloss()});$('#cn').addEventListener('click',()=>{card=(card+1)%deck.length;renderGloss()});}}
+
+function notes(){const ks=Object.keys(S.notes).filter(k=>S.notes[k]&&S.notes[k].trim()&&byId[k.split(':')[0]]);
+  const grp={};ks.forEach(k=>{const[id,i]=k.split(':');(grp[id]=grp[id]||[]).push(+i)});
+  const ids=L.map(l=>l.id).filter(id=>grp[id]);
+  return `<div class="page-h"><h1>我的筆記</h1><p>你在思考題寫下的答案都在這裏。它們只保存在這個瀏覽器；想保留，可以複製到你自己的文件。</p>${ids.length?`<button class="btn p" id="cpall" style="border:0">複製全部筆記</button> <span id="cpmsg" class="soft" style="font-size:14px"></span>`:''}</div>
+  <section class="band" style="padding-top:10px"><div class="wrap" style="max-width:800px;margin:0">${ids.length?ids.map(id=>{const l=byId[id];return `<div class="note-l"><h3><a href="#${id}">${esc(l.title)}</a></h3>${grp[id].sort().map(i=>`<p class="q">${l.think[i]||''}</p><p class="a">${esc(S.notes[id+':'+i])}</p>`).join('')}</div>`}).join(''):'<p class="empty">還沒有筆記。打開任何一課，在「停一停，寫下來」寫下你的想法，就會出現在這裏。</p>'}</div></section>`;}
+
+/* ---- router ---- */
+function route(){ros.forEach(r=>r.disconnect());ros=[];
+  const h=decodeURIComponent(location.hash.slice(1))||'home';const app=$('#app');
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r==h||(h in byId&&a.dataset.r=='home')));
+  if(byId[h]){app.innerHTML=lessonView(byId[h]);bindLesson(byId[h])}
+  else if(h=='stars'){app.innerHTML=stars();mountStars($('#bs svg'),false)}
+  else if(h=='timeline'){app.innerHTML=timeline()}
+  else if(h=='glossary'){app.innerHTML=glossary();renderGloss();$('#gq').addEventListener('input',()=>{if(glMode=='list')renderGloss()});$$('.seg button').forEach(b=>b.addEventListener('click',()=>{glMode=b.dataset.m;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()}))}
+  else if(h=='notes'){app.innerHTML=notes();const b=$('#cpall');if(b)b.addEventListener('click',async()=>{const txt=L.filter(l=>l.think).map(l=>{const a=l.think.map((q,i)=>S.notes[l.id+':'+i]?`問：${q.replace(/<[^>]+>/g,'')}\n答：${S.notes[l.id+':'+i]}`:'').filter(Boolean);return a.length?`【${l.title}】\n${a.join('\n\n')}`:''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(txt);$('#cpmsg').textContent='已複製。'}catch(e){$('#cpmsg').textContent='瀏覽器不允許自動複製，請手動選取文字。'}})}
+  else{app.innerHTML=home();mountStars($('#hs svg'),true)}
+  window.scrollTo(0,0);progress();}
+function bindLesson(l){
+  $$('textarea[data-n]').forEach(t=>t.addEventListener('input',()=>{S.notes[t.dataset.n]=t.value;save();const s=$(`[data-s="${t.dataset.n}"]`);if(s){s.textContent='已保存';clearTimeout(t._t);t._t=setTimeout(()=>s.textContent='',1500)}}));
+  $$('.quiz .q').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+q.dataset.a,ok=+b.dataset.j==a;
+    $$('button',q).forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');if(!ok)$(`button[data-j="${a}"]`,q).classList.add('ok');
+    $('.fb',q).textContent=(ok?'答對了。':'不是這個。')+q.dataset.w;}));
+  $('#db').addEventListener('click',()=>{const i=S.done.indexOf(l.id);i<0?S.done.push(l.id):S.done.splice(i,1);save();const b=$('#db'),on=isDone(l.id);b.classList.toggle('on',on);b.textContent=on?'✓ 已完成這一課':'完成這一課';
+    $$('.side a').forEach(a=>{if(a.getAttribute('href')=='#'+l.id){const t=$('.tick',a);t.classList.toggle('on',on);t.textContent=on?'✓':''}});progress();});}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

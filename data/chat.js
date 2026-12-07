@@ -45,15 +45,22 @@ const css=document.createElement('style');css.textContent=`
 
 const DB=()=>window.CHAT_DB||(window.CHAT_DB={});
 const TOP=()=>window.CHAT_TOPICS||{};
+const tmeta=(k,d)=>{const t=TOP()[k];if(t)return t;const n=d&&d.topics&&d.topics[k];if(n&&n.title)return {t:n.title,kw:n.kw||[],l:n.see};if(k.startsWith('vs_')){const p=(window.SITE||{}).P||{};const o=p[k.slice(3)];if(o)return {t:`談${o.n}`,kw:[o.n],l:n&&n.see}}return null};
 const pick=a=>Array.isArray(a)?a[Math.floor(Math.random()*a.length)]:a;
 let cur=null,topic=null,node=null,filt='all',q='',loading={},busy=false,timer=0,log=[];
 const addScript=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=()=>cb(true);s.onerror=()=>cb(false);document.head.appendChild(s)};
 const loaded={};const load=(id,cb)=>{if(loaded[id])return cb(!!DB()[id]);if(loading[id])return loading[id].push(cb);loading[id]=[cb];
-  const parts=[`data/chat/${id}.js`,`data/chat/${id}_life.js`,`data/chat/${id}_more.js`];let k=0;const next=()=>{if(k>=parts.length){loaded[id]=1;const l=loading[id];delete loading[id];l.forEach(f=>f(!!DB()[id]));return}addScript(parts[k++],next)};next()};
+  const parts=['','_life','_more','_more2','_more3','_more4'].map(s=>`data/chat/${id}${s}.js`);let k=0;const next=()=>{if(k>=parts.length){loaded[id]=1;const l=loading[id];delete loading[id];l.forEach(f=>f(!!DB()[id]));return}addScript(parts[k++],next)};next()};
 const countR=n=>!n?0:(n.r||[]).length+(n.c||[]).reduce((a,c)=>a+countR(c.n),0);
 const countDB=d=>(d.qa||[]).reduce((a,x)=>a+(x.r||[]).length,0)+(d.hello||[]).length+(d.fallback||[]).length+(d.bye||[]).length+Object.values(d.about||{}).reduce((a,n)=>a+countR(n),0)+Object.values(d.topics||{}).reduce((a,n)=>a+countR(n),0);
 const big=s=>{const t=String(s).replace(/[\s，。？！、「」『』：；,.?!]/g,'');const out=new Set();for(let i=0;i<t.length-1;i++)out.add(t.slice(i,i+2));if(t.length==1)out.add(t);return out};
 const sim=(a,b)=>{const A=big(a),B=big(b);if(!A.size||!B.size)return 0;let n=0;A.forEach(x=>{if(B.has(x))n++});return n/Math.min(A.size,B.size)};
+const STOPB=new Set(['甚麼','怎樣','是不','不是','你的','我們','應該','為甚','麼是','你怎','覺得','可以','一個','如何','這個','那個','是甚','有甚','你是','我是','的人','人的','自己','一些','嗎？']);
+const flat=(n,dep,out)=>{if(!n||dep>2)return out;(n.r||[]).forEach(x=>out.push(x));(n.c||[]).forEach(c=>{out.push(c.u||'');flat(c.n,dep+1,out)});return out};
+const ctext={};const topicText=(id,k,n)=>ctext[id+'|'+k]||(ctext[id+'|'+k]=flat(n,0,[]).join(''));
+const contentBest=(id,d,text)=>{const B=[...big(text)].filter(x=>x.length==2&&!STOPB.has(x)&&/[\u4e00-\u9fff]{2}/.test(x));if(!B.length)return null;const ks=Object.keys(d.topics||{});if(!ks.length)return null;
+  const tx=ks.map(k=>topicText(id,k,d.topics[k]));const df={};B.forEach(b=>{df[b]=tx.filter(t=>t.includes(b)).length});
+  let bk=null,bs=0;ks.forEach((k,i)=>{let s=0;B.forEach(b=>{if(df[b]&&tx[i].includes(b))s+=Math.log(1+ks.length/df[b])});if(s>bs){bs=s;bk=k}});return bs>=2.2?bk:null};
 
 V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
   const idx=window.CHAT_INDEX||{};const total=Object.values(idx).reduce((a,x)=>a+(x.n||0),0);
@@ -67,10 +74,10 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
   app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;app.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));drawPpl()}));
   const bubble=(who,t)=>{if(who=='sys')return `<p class="ch-sys">${t}</p>`;if(who=='me')return `<div class="ch-m me"><span class="ch-ini">你</span><div><b>你</b><p>${esc(t)}</p></div></div>`;const p=S.P[cur];return `<div class="ch-m">${S.AV(p,42)}<div><b>${esc(p.n)}</b><p>${t}</p></div></div>`};
   const drawBox=()=>{const p=S.P[cur],d=DB()[cur];if(!p)return;
-    const tps=Object.keys(d.topics||{}).filter(k=>TOP()[k]);
+    const tps=Object.keys(d.topics||{}).filter(k=>tmeta(k,d));
     $('#chbox').innerHTML=`<div class="ch-head">${S.AV(p,56)}<div><h2>${esc(p.n)}</h2><small>${esc(p.en||'')} · ${esc(p.yr)} · ${esc(p.short||'')}</small></div></div>
      <div><div class="ch-log" aria-live="polite">${log.join('')}</div><div class="ch-opts"></div><form class="ch-in"><input placeholder="自己打字問${esc(p.n)}……" aria-label="輸入問題"><button>發送</button></form></div>
-     <div class="ch-side"><h4>話題</h4><div class="ch-tp">${tps.map(k=>`<button data-t="${k}" class="${topic==k?'on':''}">${TOP()[k].t}</button>`).join('')}</div>
+     <div class="ch-side"><h4>話題</h4><div class="ch-tp">${tps.map(k=>`<button data-t="${k}" class="${topic==k?'on':''}">${tmeta(k,d).t}</button>`).join('')}</div>
       <h4>關於${esc(p.n)}</h4><p>${p.idea||''}</p><div class="ch-see"></div></div><p class="ch-note">對話為本站根據${esc(p.n)}的著作與思想撰寫的模擬，並非真實言論。</p>`;
     bindBox();drawOpts();scroll()};
   const scroll=()=>{const l=$('.ch-log');if(l)l.scrollTop=l.scrollHeight};
@@ -80,10 +87,10 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
   const others=k=>(window.CHAT_PEOPLE||[]).filter(id=>id!=cur&&S.P[id]&&((window.CHAT_INDEX||{})[id]?.t||Object.keys(DB()[id]?.topics||{})).includes(k));
   const drawOpts=()=>{const o=$('.ch-opts');if(!o)return;if(busy){o.innerHTML='';return}const d=DB()[cur];let h='';
     (node&&node.c||[]).forEach((c,i)=>h+=`<button data-c="${i}">${esc(c.u)}</button>`);
-    if(topic&&others(topic).length)h+=`<button class="g" data-g="others">其他哲學家怎樣看「${TOP()[topic]?.t||topic}」？</button>`;
+    if(topic&&TOP()[topic]&&others(topic).length)h+=`<button class="g" data-g="others">其他哲學家怎樣看「${TOP()[topic].t}」？</button>`;
     h+=`<button class="g" data-g="topics">換一個話題</button>`;
     if(!topic||topic.startsWith('about:'))h+=`<button class="g" data-g="about">請介紹一下你自己</button>`;
-    o.innerHTML=h;const see=app.querySelector('.ch-see');if(see){const l=(node&&node.see)||(topic&&TOP()[topic]?.l);see.innerHTML=l&&S.byId[l]?`<a href="#${l}">→ 相關課堂：${esc(S.byId[l].title)}</a>`:''}
+    o.innerHTML=h;const see=app.querySelector('.ch-see');if(see){const l=(node&&node.see)||(topic&&tmeta(topic,DB()[cur])?.l);see.innerHTML=l&&S.byId[l]?`<a href="#${l}">→ 相關課堂：${esc(S.byId[l].title)}</a>`:''}
     app.querySelectorAll('.ch-tp button').forEach(b=>b.classList.toggle('on',b.dataset.t==topic))};
   const goNode=(n,k)=>{node=n;if(k)topic=k;say(pick(n.r)||'……')};
   const startTopic=(k,intro)=>{const d=DB()[cur];const n=k.startsWith('about:')?d.about?.[k.slice(6)]:d.topics?.[k];if(!n){say(pick(d.fallback)||'這個問題我沒有想過。');return}
@@ -94,13 +101,16 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
     if(best!=null&&bs>=.34){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
     let qb=null,qs=0;(d.qa||[]).forEach(x=>{let s=0;(x.k||[]).forEach(w=>{if(t.includes(String(w).toLowerCase()))s+=String(w).length});if(x.q)s+=sim(text,x.q)*3;if(s>qs){qs=s;qb=x}});
     if(qb&&qs>=2)return say(pick(qb.r));
+    let tk=null,ts=0;Object.keys(d.topics||{}).map(k=>[k,tmeta(k,d)]).filter(x=>x[1]).forEach(([k,v])=>{let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>ts){ts=s;tk=k}});
+    if(tk&&ts>=3)return startTopic(tk);
+    const cb=(!tk||ts<3)?contentBest(cur,d,text):null;
     if(/你是誰|介紹|生平|你的一生|你自己/.test(text)&&d.about?.life)return startTopic('about:life');
-    if(/著作|寫過|書/.test(text)&&d.about?.works)return startTopic('about:works');
-    if(/方法|怎樣思考|你怎樣/.test(text)&&d.about?.method)return startTopic('about:method');
-    let tk=null,ts=0;Object.entries(TOP()).forEach(([k,v])=>{if(!d.topics?.[k])return;let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>ts){ts=s;tk=k}});
+    if(/著作|寫過|你的書|你寫的/.test(text)&&d.about?.works)return startTopic('about:works');
+    if(/方法|怎樣思考|你怎樣思考|你怎樣做哲學|如何思考/.test(text)&&d.about?.method)return startTopic('about:method');
+    if(cb)return startTopic(cb);
     if(tk&&ts>=1)return startTopic(tk);
     if(/再見|拜拜|bye/i.test(text))return say(pick(d.bye)||'再見。');
-    const sug=Object.keys(d.topics||{}).filter(k=>TOP()[k]).sort(()=>Math.random()-.5).slice(0,3).map(k=>`「${TOP()[k].t}」`).join('、');
+    const sug=Object.keys(d.topics||{}).filter(k=>tmeta(k,d)).sort(()=>Math.random()-.5).slice(0,3).map(k=>`「${tmeta(k,d).t}」`).join('、');
     say((pick(d.fallback)||'這個問題我不太明白。')+(sug?`\n（你可以問我：${sug}）`:''))};
   const bindBox=()=>{app.querySelector('.ch-opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;
       if(b.dataset.c!=null)return chooseOpt(+b.dataset.c);
@@ -109,11 +119,11 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
       if(b.dataset.g=='others'){const os=others(topic);const o=app.querySelector('.ch-opts');o.innerHTML=os.map(id=>`<button data-sw="${id}">問${esc(S.P[id].n)}</button>`).join('')+'<button class="g" data-back>返回</button>';
         o.querySelectorAll('[data-sw]').forEach(x=>x.addEventListener('click',()=>switchTo(x.dataset.sw,topic)));o.querySelector('[data-back]').addEventListener('click',drawOpts)}});
     app.querySelector('.ch-in').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input');const v=i.value.trim();if(!v||busy)return;i.value='';free(v)});
-    app.querySelectorAll('.ch-tp button').forEach(b=>b.addEventListener('click',()=>{if(busy)return;push(bubble('me',`我想和你談談「${TOP()[b.dataset.t].t}」。`));startTopic(b.dataset.t)}))};
+    app.querySelectorAll('.ch-tp button').forEach(b=>b.addEventListener('click',()=>{if(busy)return;push(bubble('me',`我想和你談談「${tmeta(b.dataset.t,DB()[cur]).t}」。`));startTopic(b.dataset.t)}))};
   const switchTo=(id,k)=>{const prev=cur&&S.P[cur];load(id,ok=>{if(!ok){alertBox(id);return}cur=id;log=[];node=null;topic=null;drawPpl();
-      if(k){push(bubble('sys',`${prev?`剛才你和${prev.n}談到「${TOP()[k].t}」。`:''}現在你來到${S.P[id].n}面前。`));drawBox();startTopic(k)}else{drawBox();say(pick(DB()[id].hello)||'你好。')}})};
+      if(k){push(bubble('sys',`${prev?`剛才你和${prev.n}談到「${(TOP()[k]||{t:k}).t}」。`:''}現在你來到${S.P[id].n}面前。`));drawBox();startTopic(k)}else{drawBox();say(pick(DB()[id].hello)||'你好。')}})};
   const alertBox=id=>{$('#chbox').innerHTML=`<div class="ch-empty"><div><p style="color:#f2eee4">${esc(S.P[id].n)}的對話資料尚未準備好。</p><p>請先試其他哲學家。</p></div></div>`};
   $('#chppl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&!busy)switchTo(b.dataset.p)});
-  drawPpl();if(cur&&DB()[cur])drawBox();}};
+  drawPpl();if(window.CHAT_PRESET){const id=window.CHAT_PRESET;window.CHAT_PRESET=null;switchTo(id)}else if(cur&&DB()[cur])drawBox();}};
 window.CHAT_COUNT=countDB;
 })();

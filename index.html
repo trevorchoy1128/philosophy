@@ -108,6 +108,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .pcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px;margin-bottom:10px}
 .pcard:hover{border-color:var(--red)}.pcard b{font:700 17px "Noto Serif TC",serif;display:block}.pcard small{color:var(--soft);display:block;line-height:1.45}
 .av{display:block;flex:none;border-radius:50%}
+.pchat{display:block;width:100%;margin:-4px 0 12px;min-height:36px;border:0;border-radius:10px;background:var(--wash);color:var(--red);font-weight:700;font-size:13.5px}
 @media(max-width:1260px){.lesson{grid-template-columns:250px minmax(0,1fr)}.rail{display:none}}
 .side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14.5px;padding-right:6px}
 .side details{border-bottom:1px solid var(--line);padding:6px 0}
@@ -389,6 +390,7 @@ const closeP=()=>{$('#pp').classList.remove('on');$('#scrim').classList.remove('
 $('#scrim').addEventListener('click',closeP);$('#pp').addEventListener('click',e=>{if(e.target.closest('.x')||e.target.closest('a'))closeP()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-person]');if(b)person(b.dataset.person)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b){window.CHAT_PRESET=b.dataset.chat;location.hash='dialogue'}});
 
 /* ---- views ---- */
 const firstUndone=()=>L.find(l=>!isDone(l.id))||L[0];
@@ -436,7 +438,7 @@ function lessonView(l){
    <nav class="pn">${prev?`<a href="#${prev.id}">← 上一課<b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a class="n" href="#${next.id}">下一課 →<b>${esc(next.title)}</b></a>`:''}</nav>
   </article>${railHTML(l,ppl)}</div>`;}
 function railHTML(l,ppl){const items=(l.body||[]).map((s,si)=>[`sec-${si}`,s.h]);if(l.srcs&&l.srcs.length)items.push(['sec-more','更多原典選讀']);if(l.obj)items.push(['sec-obj','反駁與回應']);if(l.think)items.push(['sec-think','停一停，寫下來']);if(l.quiz)items.push(['sec-quiz','小測']);
-  return `<aside class="rail"><h4>本課內容</h4><ul class="toc">${items.map(([id,t])=>`<li><button data-sec="${id}">${t}</button></li>`).join('')}</ul>${ppl.length?`<h4>本課人物</h4>${ppl.map(id=>{const p=P[id];return `<button class="pcard" data-person="${id}">${AV(p,64)}<span><b>${esc(p.n)}</b><small>${esc(p.yr)}</small><small>${p.short||''}</small></span></button>`}).join('')}<p class="soft" style="font-size:12px;line-height:1.5">頭像為示意插畫，用來幫助記憶，並非真實樣貌。二十世紀以後的人物以印章標記。</p>`:''}</aside>`;}
+  return `<aside class="rail"><h4>本課內容</h4><ul class="toc">${items.map(([id,t])=>`<li><button data-sec="${id}">${t}</button></li>`).join('')}</ul>${ppl.length?`<h4>本課人物</h4>${ppl.map(id=>{const p=P[id];return `<button class="pcard" data-person="${id}">${AV(p,64)}<span><b>${esc(p.n)}</b><small>${esc(p.yr)}</small><small>${p.short||''}</small></span></button>${(window.CHAT_PEOPLE||[]).includes(id)?`<button class="pchat" data-chat="${id}">與${esc(p.n)}對話 →</button>`:''}`}).join('')}<p class="soft" style="font-size:12px;line-height:1.5">頭像為示意插畫，用來幫助記憶，並非真實樣貌。二十世紀以後的人物以印章標記。</p>`:''}</aside>`;}
 const srcHTML=s=>`<figure class="src"><blockquote>${s.q}</blockquote><cite>${s.c}</cite>${s.n?`<div class="note">${s.n}</div>`:''}${s.bh||s.en||s.more||s.gl?`<div class="src-x">${s.bh?`<details><summary>白話翻譯</summary><div class="sx-b">${s.bh}</div></details>`:''}${s.en?`<details><summary>English 英文對照</summary><div class="sx-b en">${s.en}${s.enc?`<small>${s.enc}</small>`:''}</div></details>`:''}${s.gl?`<details><summary>字詞註釋</summary><dl class="sx-gl">${s.gl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`:''}${s.more?`<details><summary>延伸原文</summary><div class="sx-b">${s.more}</div></details>`:''}</div>`:''}</figure>`;
 window.SRC_HTML=s=>srcHTML(s);
 const argHTML=a=>`<div class="arg" style="--dd:${a.p.length*.6+.2}s"><button class="arg-re" aria-label="重播推理動畫">▶ 重播推理</button><h3>論證拆解：${a.t}</h3><div class="prem">${a.p.map((x,i)=>`<div class="${x.startsWith('*')?'h':''}"><i>P${i+1}</i><span>${x.replace(/^\*/,'')}${x.startsWith('*')?' <small class="soft">（隱藏前提）</small>':''}</span></div>`).join('')}</div><div class="down">↓</div><div class="concl"><i>結論</i><span>${a.c}</span></div>${a.n?`<p class="note">${a.n}</p>`:''}</div>`;

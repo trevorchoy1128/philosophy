@@ -53,7 +53,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <header class="top"><div class="in">
   <a class="logo" href="#home"><span class="seal">思</span><b>思辨之路</b></a>
   <nav class="scroll" id="nav" aria-label="主選單">
-    <a href="#home" data-r="home">課程</a><a href="#stars" data-r="stars">思想星圖</a><a href="#timeline" data-r="timeline">時間線</a><a href="#glossary" data-r="glossary">詞彙溫習</a><a href="#notes" data-r="notes">我的筆記</a>
+    <a href="#home" data-r="home">課程</a><a href="#stars" data-r="stars">思想星圖</a><a href="#timeline" data-r="timeline">時間線</a><a href="#glossary" data-r="glossary">詞彙溫習</a><a href="#notes" data-r="notes">我的筆記</a><a href="#dialogue" data-r="dialogue">哲學家對話</a><a href="#reading" data-r="reading">原典閱讀室</a><a href="#study" data-r="study">學習中心</a>
   </nav>
   <div class="fsz" role="group" aria-label="字體大小"><span>字</span><button data-z="0.9" aria-label="細">細</button><button data-z="1" aria-label="標準">中</button><button data-z="1.12" aria-label="大">大</button><button data-z="1.25" aria-label="特大">特</button></div>
   <div class="pill"><i><b id="pb"></b></i><span id="pt">0 / 0</span></div>
@@ -81,7 +81,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
 .unit{border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;background:var(--paper);display:flex;flex-direction:column}
 .unit .hd{display:flex;gap:14px;align-items:baseline}
-.unit .n{font:900 44px/1 "Noto Serif TC",serif;color:var(--red);flex:none}
+.unit .n{font:900 44px/1 "Noto Serif TC",serif;color:var(--red);flex:none;white-space:nowrap}.unit .n.sm{font-size:30px}
 .unit h3{font-size:22px;margin:0}.unit .d{color:var(--soft);font-size:15px;margin:10px 0 12px}
 .unit ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
 .unit li a{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
@@ -134,6 +134,17 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .src blockquote{margin:0;font:500 19px/1.95 "Noto Serif TC",serif}
 .src cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:var(--soft)}
 .src .note{margin-top:12px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.src-x{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}.src-x details{border-bottom:1px dashed var(--line)}.src-x summary{cursor:pointer;padding:8px 0;font-size:14.5px;font-weight:700;color:var(--red);list-style:none}.src-x summary::before{content:"＋ ";}.src-x details[open] summary::before{content:"－ "}
+.sx-b{padding:4px 0 12px;font-size:16px;line-height:1.85}.sx-b.en{font-family:Georgia,"Times New Roman",serif;font-style:italic}.sx-b small{display:block;font-style:normal;font-family:"Noto Sans TC",sans-serif;color:var(--soft);font-size:13px;margin-top:6px}
+.sx-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 16px;margin:4px 0 12px}.sx-gl div{display:flex;gap:8px;font-size:15px}.sx-gl dt{font-weight:700;white-space:nowrap}.sx-gl dd{margin:0;color:var(--soft)}
+.srcs .srcd{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 16px}.srcd>summary{cursor:pointer;padding:14px 0;font:700 17px "Noto Serif TC",serif;list-style:none;display:flex;justify-content:space-between;gap:10px}.srcd>summary::after{content:"展開 ＋";font:700 13px "Noto Sans TC",sans-serif;color:var(--red);white-space:nowrap}.srcd[open]>summary::after{content:"收起 －"}.srcd .src{margin:6px 0 18px}
+.arg.play .prem>div{animation:argIn .55s backwards}.arg.play .prem>div:nth-child(1){animation-delay:.1s}.arg.play .prem>div:nth-child(2){animation-delay:.7s}.arg.play .prem>div:nth-child(3){animation-delay:1.3s}.arg.play .prem>div:nth-child(4){animation-delay:1.9s}.arg.play .prem>div:nth-child(5){animation-delay:2.5s}
+.arg.play .down{animation:argDn .6s backwards;animation-delay:var(--dd)}.arg.play .concl{animation:argC .6s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--dd) + .45s)}
+@keyframes argIn{from{opacity:0;translate:-18px 0}}@keyframes argDn{from{opacity:0;translate:0 -10px}}@keyframes argC{from{opacity:0;scale:.85}}
+.arg-re{float:right;border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;color:var(--soft)}
+.rd{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--paper)}.rd>summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:14px 18px}.rd>summary b{font:700 19px "Noto Serif TC",serif;display:block}.rd>summary small{color:var(--soft);font-size:13.5px}.rd>summary::after{content:"展開 ＋";margin-left:auto;color:var(--red);font-size:13px;font-weight:700;white-space:nowrap}.rd[open]>summary::after{content:"收起 －"}
+.rd-av{flex:none;width:52px;height:52px}.rd-b{padding:0 18px 12px}.rd-in{color:var(--soft);border-left:3px solid var(--red);padding-left:12px}.rd-h{font:700 16px "Noto Serif TC",serif;margin:0 0 8px;color:var(--red)}.rd-src{margin:20px 0}
+.seg{flex-wrap:wrap}
 .arg{margin:30px 0;border:1px solid var(--line);border-radius:14px;padding:22px}
 .arg h3{font-size:18px;margin-bottom:14px}
 .prem{display:grid;gap:8px}
@@ -280,29 +291,60 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <aside class="pp" id="pp" role="dialog" aria-modal="true" aria-labelledby="ppn"></aside>
 <footer class="band"><div class="wrap">思辨之路 · 哲學自學課程。原典引文中，中國典籍引用原文；西方典籍為本站根據原著意譯，現代著作只作撮要。學習進度與筆記只儲存在你這個瀏覽器。</div></footer>
 
+<script src="data/extras.js"></script>
+<script src="data/visual.js"></script>
+<script src="data/anim3.js"></script>
+<script src="data/talk.js"></script>
 <script src="data/u1.js"></script>
 <script src="data/u2.js"></script>
 <script src="data/u3.js"></script>
 <script src="data/u4.js"></script>
 <script src="data/u5.js"></script>
 <script src="data/u6.js"></script>
-<script src="data/extras.js"></script>
-<script src="data/visual.js"></script>
-<script src="data/anim3.js"></script>
+<script src="data/u7.js"></script>
+<script src="data/u8.js"></script>
+<script src="data/u9.js"></script>
+<script src="data/u10.js"></script>
+<script src="data/u11.js"></script>
+<script src="data/u12.js"></script>
+<script src="data/u13.js"></script>
+<script src="data/u14.js"></script>
+<script src="data/u15.js"></script>
+<script src="data/texts.js"></script>
+<script src="data/texts2.js"></script>
+<script src="data/readings.js"></script>
 <script src="data/anim4.js"></script>
 <script src="data/anim5.js"></script>
+<script src="data/anim6.js"></script>
+<script src="data/anim8.js"></script>
+<script src="data/anim10.js"></script>
+<script src="data/anim12.js"></script>
+<script src="data/anim14.js"></script>
+<script src="data/anim_b1.js"></script>
+<script src="data/anim_b2.js"></script>
+<script src="data/features.js"></script>
+<script src="data/chat/people2.js"></script>
+<script src="data/chat/topics.js"></script>
+<script src="data/chat/index.js"></script>
+<script src="data/chat.js"></script>
+<script src="data/talk1.js"></script>
+<script src="data/talk2.js"></script>
+<script src="data/talk3.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NUM='壹貳參肆伍陸柒捌';
+const NUM=['壹','貳','參','肆','伍','陸','柒','捌','玖','拾','拾壹','拾貳','拾參','拾肆','拾伍','拾陸'];
 const AV=(p,s,c)=>window.AVATAR?window.AVATAR(p,s,c):'';
 const UNITS=(window.UNITS||[]).slice().sort((a,b)=>a.id-b.id);
-const PEOPLE=window.PEOPLE||[],EDGES=window.EDGES||[],GLOSS=window.GLOSS||[],ERAS=window.ERAS||[];
+const PEOPLE=(window.PEOPLE||[]).filter((p,i,a)=>a.findIndex(q=>q.id==p.id)==i),EDGES=window.EDGES||[],GLOSS=window.GLOSS||[],ERAS=window.ERAS||[];
 const L=[];UNITS.forEach(u=>u.lessons.forEach((l,i)=>{l.u=u;l.i=i;L.push(l)}));
 const byId=Object.fromEntries(L.map(l=>[l.id,l]));
 const P=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
 L.forEach(l=>(l.people||[]).forEach(id=>{if(P[id])(P[id].ls=P[id].ls||[]).push(l.id)}));
+[...Object.entries(window.TEXTS||{}),...Object.entries(window.TEXTS2||{})].forEach(([id,t])=>{const l=byId[id];if(!l)return;if(t.main&&l.src)Object.assign(l.src,t.main);
+  Object.entries(t.sec||{}).forEach(([si,x])=>{const b=(l.body||[])[+si];if(b&&b.src)Object.assign(b.src,x);else if(b)b.src=x.q?x:b.src});(l.srcs=l.srcs||[]).push(...(t.extra||[]))});
+window.SITE={UNITS,L,byId,P,PEOPLE,get S(){return S},save:()=>save(),esc,AV:(p,s,c)=>AV(p,s,c),isDone:id=>isDone(id),person:id=>person(id)};
 
 /* ---- state ---- */
 let S={done:[],notes:{},last:'',quiz:{}};
@@ -361,7 +403,8 @@ function home(){
    <div><div class="fig starfig" id="hs"><svg aria-label="哲學家思想星圖，點擊人物查看"></svg></div><div class="starhint">每一顆星是一位哲學家，連線代表思想的傳承或回應；橙色虛線是東西方的交會。已學過的會亮起紅色。</div></div>
   </div></section>
   <section class="band"><div class="wrap"><div class="sec-h"><h2>學習路線</h2><span class="soft">建議按次序學習；每課約 20–35 分鐘</span></div>
-   <div class="units">${UNITS.map((u,k)=>{const n=u.lessons.filter(l=>isDone(l.id)).length;return `<article class="unit"><div class="hd"><span class="n">${NUM[k]}</span><div><h3>${esc(u.title)}</h3><span class="soft" style="font-size:13px">${esc(u.level)} · ${u.lessons.length} 課</span></div></div><p class="d">${u.desc}</p><ol>${u.lessons.map(l=>`<li><a href="#${l.id}"><span class="tick ${isDone(l.id)?'on':''}">${isDone(l.id)?'✓':''}</span>${esc(l.title)}</a></li>`).join('')}</ol><div class="meter"><b style="width:${n/u.lessons.length*100}%"></b></div></article>`}).join('')}</div></div></section>
+   ${[['核心課程','由哲學方法到東西方經典，建議按次序學習',UNITS.filter(u=>u.id<=6)],['專題單元','可按興趣自由選讀',UNITS.filter(u=>u.id>6)]].filter(g=>g[2].length).map(([gt,gd,us])=>`<div class="sec-h" style="margin-top:26px"><h3 style="font-size:24px;margin:0">${gt}</h3><span class="soft">${gd}</span></div><div class="units">${us.map(u=>{const k=UNITS.indexOf(u),n=u.lessons.filter(l=>isDone(l.id)).length;return `<article class="unit"><div class="hd"><span class="n ${NUM[k].length>1?'sm':''}">${NUM[k]}</span><div><h3>${esc(u.title)}</h3><span class="soft" style="font-size:13px">${esc(u.level)} · ${u.lessons.length} 課</span></div></div><p class="d">${u.desc}</p><ol>${u.lessons.map(l=>`<li><a href="#${l.id}"><span class="tick ${isDone(l.id)?'on':''}">${isDone(l.id)?'✓':''}</span>${esc(l.title)}</a></li>`).join('')}</ol><div class="meter"><b style="width:${n/u.lessons.length*100}%"></b></div></article>`}).join('')}</div>`).join('')}</div></section>
+  ${(window.HOME_WIDGETS||[]).map(f=>{try{return f(window.SITE)}catch(e){return ''}}).join('')}
   ${dq?`<section class="band daily"><div class="wrap"><span class="soft">今日一問 · 出自〈${esc(dq[0].title)}〉</span><p class="q">${dq[1]}</p><a class="btn p" href="#${dq[0].id}">去這一課寫下你的答案</a></div></section>`:''}
   <section class="band"><div class="wrap"><div class="sec-h"><h2>怎樣用這個課程學得深</h2></div><div class="how">
    <div><b>先讀引子，自己答一次</b>每課開頭有一條問題。讀正文之前先寫下你的直覺答案，學完再回看，你會清楚看到自己的轉變。</div>
@@ -381,9 +424,9 @@ function lessonView(l){
    <h1>${esc(l.title)}</h1><p class="sub">${l.sub||''}</p>
    <div class="meta"><span>時間 <b>${esc(l.time||'25 分鐘')}</b></span><span>程度 <b>${esc(l.u.level)}</b></span>${ppl.length?`<span>人物 <b>${ppl.map(id=>P[id].n).join('、')}</b></span>`:''}</div>
    <div class="hook"><small>先想一想</small><p>${l.hook}</p></div>
-   ${(l.body||[]).map((s,si)=>`<h2 id="sec-${si}">${s.k?`<span class="k">${s.k}</span>`:''}${s.h}</h2>${s.p.map(x=>x.startsWith('<')?x:`<p>${x}</p>`).join('')}`+[s.anim,...(((window.ANIM_AT||{})[l.id]||{})[si]||[])].filter(Boolean).map(n=>`<div class="anim" data-anim="${n}"></div>`).join('')+(s.src?srcHTML(s.src):'')+(s.arg?argHTML(s.arg):'')).join('')}
+   ${(l.body||[]).map((s,si)=>`<h2 id="sec-${si}">${s.k?`<span class="k">${s.k}</span>`:''}${s.h}</h2>${s.p.map(x=>x.startsWith('<')?x:`<p>${x}</p>`).join('')}`+[...new Set([s.anim,...(((window.ANIM_AT||{})[l.id]||{})[si]||[])].filter(Boolean))].map(n=>`<div class="anim" data-anim="${n}"></div>`).join('')+(s.src?srcHTML(s.src):'')+(s.arg?argHTML(s.arg):'')).join('')}
    ${l.src?srcHTML(l.src):''}${l.arg?argHTML(l.arg):''}
-   ${l.obj?`<h2 id="sec-obj"><span class="k">批判</span>反駁與回應</h2><p>一個理論要經得起最強的反駁。逐條打開，先自己想想怎樣回應，再看答案。</p><div class="obj">${l.obj.map(([o,r],i)=>`<details><summary><span>反駁 ${i+1}</span>${o}</summary><div class="r"><b>回應：</b>${r}</div></details>`).join('')}</div>`:''}
+   ${l.srcs&&l.srcs.length?`<h2 id="sec-more"><span class="k">原典</span>更多原典選讀</h2><div class="srcs">${l.srcs.map(s=>`<details class="srcd"><summary>${s.t||s.c}</summary>${srcHTML(s)}</details>`).join('')}</div>`:''}${l.obj?`<h2 id="sec-obj"><span class="k">批判</span>反駁與回應</h2><p>一個理論要經得起最強的反駁。逐條打開，先自己想想怎樣回應，再看答案。</p><div class="obj">${l.obj.map(([o,r],i)=>`<details><summary><span>反駁 ${i+1}</span>${o}</summary><div class="r"><b>回應：</b>${r}</div></details>`).join('')}</div>`:''}
    ${l.keys?`<div class="keys"><h3>本課重點</h3><ul>${l.keys.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
    ${l.think?`<div class="think" id="sec-think"><h3>停一停，寫下來</h3><p class="soft" style="font-size:15px;margin:0">答案會自動保存在這個瀏覽器的「我的筆記」。</p>${l.think.map((q,i)=>`<label for="n-${l.id}-${i}">${i+1}. ${q}</label><textarea id="n-${l.id}-${i}" data-n="${l.id}:${i}" placeholder="寫下你的想法和理由……">${esc(S.notes[l.id+':'+i]||'')}</textarea><div class="saved" data-s="${l.id}:${i}"></div>`).join('')}</div>`:''}
    ${l.quiz?`<h2 id="sec-quiz"><span class="k">檢查理解</span>小測</h2><div class="quiz">${l.quiz.map(([q,o,a,w],i)=>`<div class="q" data-a="${a}" data-w="${esc(w)}"><p>${i+1}. ${q}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}">${t}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}</div>`:''}
@@ -392,10 +435,11 @@ function lessonView(l){
    <button class="done-btn ${isDone(l.id)?'on':''}" id="db">${isDone(l.id)?'✓ 已完成這一課':'完成這一課'}</button>
    <nav class="pn">${prev?`<a href="#${prev.id}">← 上一課<b>${esc(prev.title)}</b></a>`:'<span></span>'}${next?`<a class="n" href="#${next.id}">下一課 →<b>${esc(next.title)}</b></a>`:''}</nav>
   </article>${railHTML(l,ppl)}</div>`;}
-function railHTML(l,ppl){const items=(l.body||[]).map((s,si)=>[`sec-${si}`,s.h]);if(l.obj)items.push(['sec-obj','反駁與回應']);if(l.think)items.push(['sec-think','停一停，寫下來']);if(l.quiz)items.push(['sec-quiz','小測']);
+function railHTML(l,ppl){const items=(l.body||[]).map((s,si)=>[`sec-${si}`,s.h]);if(l.srcs&&l.srcs.length)items.push(['sec-more','更多原典選讀']);if(l.obj)items.push(['sec-obj','反駁與回應']);if(l.think)items.push(['sec-think','停一停，寫下來']);if(l.quiz)items.push(['sec-quiz','小測']);
   return `<aside class="rail"><h4>本課內容</h4><ul class="toc">${items.map(([id,t])=>`<li><button data-sec="${id}">${t}</button></li>`).join('')}</ul>${ppl.length?`<h4>本課人物</h4>${ppl.map(id=>{const p=P[id];return `<button class="pcard" data-person="${id}">${AV(p,64)}<span><b>${esc(p.n)}</b><small>${esc(p.yr)}</small><small>${p.short||''}</small></span></button>`}).join('')}<p class="soft" style="font-size:12px;line-height:1.5">頭像為示意插畫，用來幫助記憶，並非真實樣貌。二十世紀以後的人物以印章標記。</p>`:''}</aside>`;}
-const srcHTML=s=>`<figure class="src"><blockquote>${s.q}</blockquote><cite>${s.c}</cite>${s.n?`<div class="note">${s.n}</div>`:''}</figure>`;
-const argHTML=a=>`<div class="arg"><h3>論證拆解：${a.t}</h3><div class="prem">${a.p.map((x,i)=>`<div class="${x.startsWith('*')?'h':''}"><i>P${i+1}</i><span>${x.replace(/^\*/,'')}${x.startsWith('*')?' <small class="soft">（隱藏前提）</small>':''}</span></div>`).join('')}</div><div class="down">↓</div><div class="concl"><i>結論</i><span>${a.c}</span></div>${a.n?`<p class="note">${a.n}</p>`:''}</div>`;
+const srcHTML=s=>`<figure class="src"><blockquote>${s.q}</blockquote><cite>${s.c}</cite>${s.n?`<div class="note">${s.n}</div>`:''}${s.bh||s.en||s.more||s.gl?`<div class="src-x">${s.bh?`<details><summary>白話翻譯</summary><div class="sx-b">${s.bh}</div></details>`:''}${s.en?`<details><summary>English 英文對照</summary><div class="sx-b en">${s.en}${s.enc?`<small>${s.enc}</small>`:''}</div></details>`:''}${s.gl?`<details><summary>字詞註釋</summary><dl class="sx-gl">${s.gl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`:''}${s.more?`<details><summary>延伸原文</summary><div class="sx-b">${s.more}</div></details>`:''}</div>`:''}</figure>`;
+window.SRC_HTML=s=>srcHTML(s);
+const argHTML=a=>`<div class="arg" style="--dd:${a.p.length*.6+.2}s"><button class="arg-re" aria-label="重播推理動畫">▶ 重播推理</button><h3>論證拆解：${a.t}</h3><div class="prem">${a.p.map((x,i)=>`<div class="${x.startsWith('*')?'h':''}"><i>P${i+1}</i><span>${x.replace(/^\*/,'')}${x.startsWith('*')?' <small class="soft">（隱藏前提）</small>':''}</span></div>`).join('')}</div><div class="down">↓</div><div class="concl"><i>結論</i><span>${a.c}</span></div>${a.n?`<p class="note">${a.n}</p>`:''}</div>`;
 
 function stars(){return `<div class="page-h"><h1>思想星圖</h1><p>橫軸是時間，上方是西方，下方是中國與印度。連線表示一位哲學家繼承、發展或反駁另一位。點擊任何一顆星，看他的核心思想和相關課堂。</p></div>
  <section class="band bigmap"><div class="wrap"><div class="scroll"><div class="fig starfig" id="bs"><svg aria-label="完整思想星圖"></svg></div></div><p class="starhint" style="margin:6px 0 0">在手機上可以左右滑動星圖。</p>
@@ -423,6 +467,20 @@ function notes(){const ks=Object.keys(S.notes).filter(k=>S.notes[k]&&S.notes[k].
   return `<div class="page-h"><h1>我的筆記</h1><p>你在思考題寫下的答案都在這裏。它們只保存在這個瀏覽器；想保留，可以複製到你自己的文件。</p>${ids.length?`<button class="btn p" id="cpall" style="border:0">複製全部筆記</button> <span id="cpmsg" class="soft" style="font-size:14px"></span>`:''}</div>
   <section class="band" style="padding-top:10px"><div class="wrap" style="max-width:800px;margin:0">${ids.length?ids.map(id=>{const l=byId[id];return `<div class="note-l"><h3><a href="#${id}">${esc(l.title)}</a></h3>${grp[id].sort().map(i=>`<p class="q">${l.think[i]||''}</p><p class="a">${esc(S.notes[id+':'+i])}</p>`).join('')}</div>`}).join(''):'<p class="empty">還沒有筆記。打開任何一課，在「停一停，寫下來」寫下你的想法，就會出現在這裏。</p>'}</div></section>`;}
 
+/* ---- 原典閱讀室 ---- */
+window.VIEWS=window.VIEWS||{};
+if(!window.VIEWS.reading){let rdTab='all',rdQ='';
+ const lessonSrcs=()=>L.flatMap(l=>[...(l.body||[]).filter(b=>b.src).map(b=>b.src),...(l.src?[l.src]:[]),...(l.srcs||[])].map(s=>({s,l})));
+ const nl=s=>s?String(s).replace(/\n/g,'<br>'):s;const partHTML=p0=>{const p={...p0,q:nl(p0.q),bh:nl(p0.bh),en:nl(p0.en)};return `<figure class="src rd-src">${p.h?`<h4 class="rd-h">${p.h}</h4>`:''}<blockquote>${p.q}</blockquote>${p.n?`<div class="note">${p.n}</div>`:''}${p.bh||p.en||p.gl?`<div class="src-x">${p.bh?`<details><summary>白話翻譯</summary><div class="sx-b">${p.bh}</div></details>`:''}${p.en?`<details><summary>English 英文對照</summary><div class="sx-b en">${p.en}${p.enc?`<small>${p.enc}</small>`:''}</div></details>`:''}${p.gl?`<details><summary>字詞註釋</summary><dl class="sx-gl">${p.gl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>`:''}</div>`:''}</figure>`};
+ const list=()=>{const q=rdQ.trim().toLowerCase(),R=window.READINGS||[];
+   if(rdTab=='lesson'){const xs=lessonSrcs().filter(({s,l})=>!q||(s.q+s.c+(s.t||'')+l.title).toLowerCase().includes(q));
+     return xs.length?`<p class="soft">各課堂中出現的原典，共 ${xs.length} 段。</p>${xs.map(({s,l})=>`<details class="srcd"><summary>${s.t||s.c}<small class="soft" style="font-weight:400;font-size:13px;margin-left:8px">${esc(l.title)}</small></summary>${srcHTML(s)}<p style="margin:0 0 14px"><a href="#${l.id}" style="color:var(--red)">→ 前往課堂：${esc(l.title)}</a></p></details>`).join('')}`:'<p class="empty">找不到相關原典。</p>'}
+   const xs=R.filter(r=>(rdTab=='all'||r.tradition==rdTab)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+   return xs.length?xs.map(r=>{const p=r.pid&&P[r.pid];return `<details class="rd"><summary><span class="rd-av">${p?AV(p,52):''}</span><span><b>${esc(r.title)}</b><small>${esc(r.author||'')} · ${esc(r.tradition)} · ${r.parts.length} 段</small></span></summary>
+     <div class="rd-b"><p class="rd-in">${r.intro||''}</p>${r.parts.map(partHTML).join('')}${r.lesson&&byId[r.lesson]?`<p><a href="#${r.lesson}" style="color:var(--red)">→ 相關課堂：${esc(byId[r.lesson].title)}</a></p>`:''}</div></details>`}).join(''):'<p class="empty">'+((window.READINGS||[]).length?'找不到相關篇章。':'閱讀室正在整理中。')+'</p>'};
+ window.VIEWS.reading={render:()=>`<div class="page-h"><h1>原典閱讀室</h1><p>哲學家本人的文字。中國典籍引用原文並附白話翻譯與註釋；西方典籍為本站意譯，並附已屬公有領域的英文譯本作對照。點擊篇名展開，再點擊「白話翻譯」「English」「字詞註釋」伸縮框。</p></div>
+   <section class="band" style="padding-top:10px"><div class="wrap" style="max-width:960px;margin:0 auto"><div class="gl-tools"><input id="rdq" type="search" placeholder="搜尋：例如 莊子、死亡、洞穴" aria-label="搜尋原典" value="${esc(rdQ)}"><div class="seg">${[['all','全部'],['中國','中國'],['西方','西方'],['印度與佛教','印度與佛教'],['lesson','課堂引文']].map(([k,t])=>`<button data-rt="${k}" class="${rdTab==k?'on':''}">${t}</button>`).join('')}</div></div><div id="rdl">${list()}</div></div></section>`,
+  bind:app=>{const upd=()=>{$('#rdl').innerHTML=list()};$('#rdq').addEventListener('input',e=>{rdQ=e.target.value;upd()});$$('[data-rt]').forEach(b=>b.addEventListener('click',()=>{rdTab=b.dataset.rt;$$('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));upd()}))}};}
 /* ---- font size ---- */
 const setZ=z=>{document.documentElement.style.setProperty('--z',z);$$('.fsz button').forEach(b=>b.classList.toggle('on',b.dataset.z==String(z)));};
 setZ(S.z||1);$$('.fsz button').forEach(b=>b.addEventListener('click',()=>{S.z=+b.dataset.z;save();setZ(S.z)}));
@@ -435,9 +493,11 @@ function route(){ros.forEach(r=>r.disconnect());ros=[];
   else if(h=='timeline'){app.innerHTML=timeline()}
   else if(h=='glossary'){app.innerHTML=glossary();renderGloss();$('#gq').addEventListener('input',()=>{if(glMode=='list')renderGloss()});$$('.seg button').forEach(b=>b.addEventListener('click',()=>{glMode=b.dataset.m;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderGloss()}))}
   else if(h=='notes'){app.innerHTML=notes();const b=$('#cpall');if(b)b.addEventListener('click',async()=>{const txt=L.filter(l=>l.think).map(l=>{const a=l.think.map((q,i)=>S.notes[l.id+':'+i]?`問：${q.replace(/<[^>]+>/g,'')}\n答：${S.notes[l.id+':'+i]}`:'').filter(Boolean);return a.length?`【${l.title}】\n${a.join('\n\n')}`:''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(txt);$('#cpmsg').textContent='已複製。'}catch(e){$('#cpmsg').textContent='瀏覽器不允許自動複製，請手動選取文字。'}})}
+  else if((window.VIEWS||{})[h]){const v=window.VIEWS[h];try{app.innerHTML=v.render(window.SITE);v.bind&&v.bind(app,window.SITE)}catch(err){app.innerHTML='<div class="page-h"><p>此頁面載入失敗。</p></div>';console.error(err)}}
   else{app.innerHTML=home();mountStars($('#hs svg'),true)}
   window.scrollTo(0,0);progress();}
 function bindLesson(l){
+  const aio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');aio.unobserve(e.target)}}),{threshold:.35});$$('.arg').forEach(a=>{aio.observe(a);$('.arg-re',a).addEventListener('click',()=>{a.classList.remove('play');void a.offsetWidth;a.classList.add('play')})});ros.push(aio);
   $$('[data-anim]').forEach(el=>{const f=window.ANIMS&&window.ANIMS[el.dataset.anim];if(f)try{f(el)}catch(e){el.remove()}});
   $$('.toc button').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.sec);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
   const secs=$$('.toc button').map(b=>document.getElementById(b.dataset.sec)).filter(Boolean);if(secs.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('.toc button').forEach(b=>b.classList.toggle('on',b.dataset.sec==e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});secs.forEach(s=>io.observe(s));ros.push(io)}

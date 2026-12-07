@@ -21,7 +21,7 @@ const HC={grey:'#8d8a84',dark:'#2b2622',white:'#e9e6df',brown:'#6b4a33'};
 const RB={toga:['#efe9dc','#bfb6a3'],bishop:['#7a2b2b','#5a1e1e'],habit:['#6a5440','#4e3d2e'],coat:['#2f2c3a','#1f1d28'],dress:['#5b3a5e','#40284a'],robe:['#33465a','#24323f'],plain:['#7b6a52','#5d4f3c'],monk:['#c7742c','#9b5720']};
 const SEALC=['#c2311d','#2f5d8a','#5b6b3a','#7a4b8c','#9a6b1f'];
 function inner(id){
-  const a=AV[id];const ink='#231f1a';
+  const a=AV[id]||(window.AV_EXTRA||{})[id];const ink='#231f1a';
   if(!a)return null;
   const [hair,beard,hcN,robeN,ex]=a,hc=HC[hcN],[r1,r2]=RB[robeN];
   const rx=ex=='broad'?19:ex=='thin'?14.5:16.5,ry=19.5,cx=50,cy=45;

@@ -112,17 +112,17 @@ function checker(o){return el=>{
 /* ========== 引擎：分類遊戲 ========== */
 function sorter(o){return el=>{
   let order=[],i=0,score=0,lock=false;
-  const reset=()=>{order=o.cards.map((_,k)=>k).sort(()=>Math.random()-.5);i=0;score=0;draw()};
+  let counts=o.bins.map(()=>0);const reset=()=>{order=o.cards.map((_,k)=>k).sort(()=>Math.random()-.5);i=0;score=0;counts=o.bins.map(()=>0);draw()};
   el.innerHTML=head('遊戲',o.title)+`<div class="so-top"><span class="so-c"></span><span class="so-s"></span></div><div class="so-card" aria-live="polite"></div>
    <div class="so-bins">${o.bins.map((b,k)=>`<button data-b="${k}">${b}<b>0</b></button>`).join('')}</div><div class="so-fb" aria-live="polite"></div>`;
   const card=el.querySelector('.so-card'),fb=el.querySelector('.so-fb'),bins=[...el.querySelectorAll('.so-bins button')];
-  const draw=()=>{bins.forEach(b=>{b.classList.remove('ok','no');b.querySelector('b').textContent=0});card.className='so-card';card.style.transform='';fb.innerHTML='';
+  const draw=()=>{bins.forEach((b,k)=>{b.classList.remove('ok','no');const c=b.querySelector('b:last-of-type')||b.querySelector('b');if(c)c.textContent=counts[k]});card.className='so-card';card.style.transform='';fb.innerHTML='';
     el.querySelector('.so-s').textContent=`答對 ${score}`;
     if(i>=order.length){card.innerHTML=`完成！你答對了 ${score} / ${order.length} 題。<br><button class="an-b p" style="margin-top:12px" data-re>再玩一次</button>`;el.querySelector('.so-c').textContent='';return}
     el.querySelector('.so-c').textContent=`第 ${i+1} / ${order.length} 張`;card.textContent=o.cards[order[i]].t;};
   el.addEventListener('click',e=>{if(e.target.closest('[data-re]')){reset();return}const b=e.target.closest('[data-b]');if(!b||lock||i>=order.length)return;
     const c=o.cards[order[i]],k=+b.dataset.b,ok=k==c.a;lock=true;
-    if(ok){score++;const r=b.getBoundingClientRect(),q=card.getBoundingClientRect();card.style.transform=`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top-q.top}px) scale(.2)`;card.classList.add('fly');b.classList.add('ok')}
+    if(ok){score++;counts[k]++;const r=b.getBoundingClientRect(),q=card.getBoundingClientRect();card.style.transform=`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top-q.top}px) scale(.2)`;card.classList.add('fly');b.classList.add('ok')}
     else{card.classList.add('shake');b.classList.add('no');bins[c.a].classList.add('ok')}
     fb.innerHTML=`<b style="color:${ok?'#7fd49a':'#ffd23f'}">${ok?'答對了。':'不是這個，答案是「'+o.bins[c.a]+'」。'}</b>${c.why}`;
     setTimeout(()=>{i++;lock=false;const keep=fb.innerHTML;draw();if(i<order.length)fb.innerHTML=`<span style="color:#8f897c">上一題：</span>${keep}`},ok?1600:2600);});

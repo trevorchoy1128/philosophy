@@ -167,3 +167,15 @@ window.GLOSS=[
 ['知行合一','unity of knowing and acting','王陽明：知而不行，只是未知。','l6-6'],
 ['良知','innate knowing','孟子、王陽明：人天生分辨是非善惡的能力。','l6-6']
 ];
+
+window.PEOPLE.push(
+{id:'lucretius',n:'盧克萊修',en:'Lucretius',y:-99,yr:'約前99–55',r:'w',short:'對稱論證',idea:'羅馬詩人哲學家，以長詩《物性論》闡述伊壁鳩魯哲學，提出死亡的對稱論證。',work:'《物性論》'},
+{id:'epictetus',n:'愛比克泰德',en:'Epictetus',y:50,yr:'約50–135',r:'w',short:'控制之內與之外',idea:'出身奴隸的斯多葛哲學家，教人分清在我們控制之內與之外的事。',work:'《手冊》《語錄》'},
+{id:'montaigne',n:'蒙田',en:'Michel de Montaigne',y:1533,yr:'1533–1592',r:'w',short:'隨筆、友誼',idea:'法國作家，開創隨筆體裁，以懷疑和自我觀察著稱；〈論友誼〉寫他與拉博埃西的友誼。',work:'《隨筆集》'},
+{id:'tolstoy',n:'托爾斯泰',en:'Leo Tolstoy',y:1828,yr:'1828–1910',r:'w',short:'人生意義的危機',idea:'俄國文豪，中年陷入人生意義的危機，在《懺悔錄》中記錄追問與出路。',work:'《戰爭與和平》《懺悔錄》'},
+{id:'heidegger',n:'海德格',en:'Martin Heidegger',y:1889,yr:'1889–1976',r:'w',short:'向死而生',idea:'德國哲學家，追問「存在」的意義，認為直面死亡令人擺脫人云亦云、本真地活。',work:'《存在與時間》'},
+{id:'fromm',n:'弗洛姆',en:'Erich Fromm',y:1900,yr:'1900–1980',r:'w',short:'愛的藝術',idea:'德裔心理學家與社會哲學家，認為愛是一種需要練習的能力。',work:'《愛的藝術》《逃避自由》'},
+{id:'wolf',n:'沃爾夫',en:'Susan Wolf',y:1952,yr:'生於 1952',r:'w',short:'意義的混合論',idea:'美國哲學家，主張人生意義來自主觀投入遇上客觀上值得的事。',work:'《Meaning in Life and Why It Matters》'}
+);
+window.EDGES.push(['epicurus','lucretius'],['epicurus','epictetus'],['kierkegaard','heidegger'],['heidegger','sartre'],['montaigne','descartes']);
+window.AV_EXTRA=Object.assign(window.AV_EXTRA||{},{lucretius:['curly','short','dark','toga'],epictetus:['bald','full','grey','plain'],montaigne:['bald','goatee','brown','coat'],tolstoy:['bald','whitelong','white','plain'],heidegger:['short','mustache','dark','coat']});

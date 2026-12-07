@@ -97,6 +97,8 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
     topic=k;if(intro)push(bubble('sys',intro));goNode(n,k)};
   const chooseOpt=i=>{const c=node.c[i];push(bubble('me',c.u));if(c.go){startTopic(c.go);return}if(c.n)goNode(c.n);else{node=null;drawOpts()}};
   const free=text=>{const d=DB()[cur];push(bubble('me',text));const t=text.toLowerCase();
+    if(/不想活|想死|自殺|輕生|了結自己|結束生命|自殘|割手|傷害自己|活不下去|死了算|去死|唔想生存|想消失/.test(text)){
+      say('（先暫停一下對話。）你剛才說的話很重要，我想認真回應你：如果你有傷害自己的念頭，或者覺得撐不下去，請現在就找一個你信任的人——家人、朋友、老師或社工——告訴他你的感受。你也可以打給「情緒通」18111（24 小時，亦可 WhatsApp），或香港撒瑪利亞防止自殺會 2389 2222。如果有即時危險，請打 999 或到急症室。你不需要一個人面對。');return}
     let best=null,bs=0;(node&&node.c||[]).forEach((c,i)=>{const s=sim(text,c.u);if(s>bs){bs=s;best=i}});
     if(best!=null&&bs>=.34){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
     let qb=null,qs=0;(d.qa||[]).forEach(x=>{let s=0;(x.k||[]).forEach(w=>{if(t.includes(String(w).toLowerCase()))s+=String(w).length});if(x.q)s+=sim(text,x.q)*3;if(s>qs){qs=s;qb=x}});

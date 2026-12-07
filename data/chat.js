@@ -101,7 +101,7 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
       say('（先暫停一下對話。）你剛才說的話很重要，我想認真回應你：如果你有傷害自己的念頭，或者覺得撐不下去，請現在就找一個你信任的人——家人、朋友、老師或社工——告訴他你的感受。你也可以打給「情緒通」18111（24 小時，亦可 WhatsApp），或香港撒瑪利亞防止自殺會 2389 2222。如果有即時危險，請打 999 或到急症室。你不需要一個人面對。');return}
     let best=null,bs=0;(node&&node.c||[]).forEach((c,i)=>{const s=sim(text,c.u);if(s>bs){bs=s;best=i}});
     if(best!=null&&bs>=.6){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
-    let qb=null,qs=0;(d.qa||[]).forEach(x=>{let s=0;(x.k||[]).forEach(w=>{if(t.includes(String(w).toLowerCase()))s+=String(w).length});if(x.q)s+=sim(text,x.q)*3;if(s>qs){qs=s;qb=x}});
+    let qb=null,qs=0;(d.qa||[]).forEach(x=>{let s=0;(x.k||[]).forEach(w=>{if(t.includes(String(w).toLowerCase()))s+=String(w).length});if(x.q&&s>0)s+=sim(text,x.q)*3;if(s>qs){qs=s;qb=x}});
     if(qb&&qs>=2)return say(pick(qb.r));
     let tk=null,ts=0;Object.keys(d.topics||{}).map(k=>[k,tmeta(k,d)]).filter(x=>x[1]).forEach(([k,v])=>{let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>0&&k===topic)s+=3;if(s>ts){ts=s;tk=k}});
     if(best!=null&&bs>=.34&&ts<2){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}

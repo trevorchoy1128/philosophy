@@ -34,7 +34,12 @@ const css=document.createElement('style');css.textContent=`
 .ch-opts button:hover,.ch-opts button:focus-visible{border-color:#ff7b62;background:#26201a}.ch-opts button.g{border-style:dashed;color:#d6d0c3;font-size:14.5px}
 .ch-in{display:flex;gap:8px;margin-top:12px}.ch-in input{flex:1;min-height:48px;font-size:16px;border-radius:12px;border:1px solid #4a463e;background:#1c1915;color:#f2eee4;padding:0 14px}.ch-in button{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#c2311d;color:#fff;font-weight:700}
 .ch-side h4{margin:0 0 8px;font:700 15px "Noto Serif TC",serif;color:#ff9b86}.ch-side p{color:#d6d0c3;font-size:14.5px;margin:0 0 12px}
-.ch-tp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.ch-tp button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #4a463e;background:transparent;color:#f2eee4;font-size:13.5px}.ch-tp button.on{background:#f2eee4;color:#14120f}
+.ch-tp{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:300px;overflow-y:auto;padding:2px 4px 10px 0;margin-bottom:14px;scrollbar-width:thin;scrollbar-color:#4a463e transparent;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}.ch-tp button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid #4a463e;background:transparent;color:#f2eee4;font-size:13.5px}.ch-tp button.on{background:#f2eee4;color:#14120f}
+.ch-tg{display:flex;gap:2px;background:#221f1a;border-radius:10px;padding:3px;margin-bottom:8px}.ch-tg button{flex:1;min-height:32px;border:0;border-radius:8px;background:transparent;color:#a8a294;font-size:13px;white-space:nowrap;padding:0 4px}.ch-tg button small{opacity:.7;font-size:11px;margin-left:2px}.ch-tg button.on{background:#3a362f;color:#f2eee4}
+.ch-tf{width:100%;min-height:32px;margin-bottom:8px;padding:0 10px;border-radius:8px;border:1px solid #3a362f;background:#1b1915;color:#f2eee4;font-size:13px}.ch-tf::placeholder{color:#7d776b}
+.ch-tp.vs{display:grid;grid-template-columns:1fr 1fr;gap:4px}.ch-tp.vs button{display:flex;align-items:center;gap:6px;border-radius:10px;padding:3px 6px;text-align:left;border-color:#34302a}.ch-tp.vs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-tp.vs .av,.ch-tp.vs svg,.ch-tp.vs img{flex:none}
+.ch-tp .none{color:#7d776b;font-size:13px}
+@media(max-width:1100px){.ch-tp{max-height:160px}}
 .ch-see a{color:#ffd23f;font-size:14px}
 .ch-empty{display:grid;place-items:center;text-align:center;min-height:360px;color:#a8a294;grid-column:1/-1}
 .ch-stat{font-size:13px;color:var(--soft);margin-top:10px}
@@ -47,6 +52,7 @@ const DB=()=>window.CHAT_DB||(window.CHAT_DB={});
 const TOP=()=>window.CHAT_TOPICS||{};
 const tmeta=(k,d)=>{const t=TOP()[k];if(t)return t;const n=d&&d.topics&&d.topics[k];if(n&&n.title)return {t:n.title,kw:n.kw||[],l:n.see};if(k.startsWith('vs_')){const p=(window.SITE||{}).P||{};const o=p[k.slice(3)];if(o)return {t:`談${o.n}`,kw:[o.n],l:n&&n.see}}return null};
 const pick=a=>Array.isArray(a)?a[Math.floor(Math.random()*a.length)]:a;
+let tg='idea',tq='';const TG=[['idea','思想'],['life','生活'],['vs','對談'],['c','導讀']];const tgOf=k=>k.startsWith('vs_')?'vs':k.startsWith('c_')?'c':(TOP()[k]&&TOP()[k].life)?'life':'idea';
 let cur=null,topic=null,node=null,filt='all',q='',loading={},busy=false,timer=0,log=[];
 const addScript=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=()=>cb(true);s.onerror=()=>cb(false);document.head.appendChild(s)};
 const loaded={};const load=(id,cb)=>{if(loaded[id])return cb(!!DB()[id]);if(loading[id])return loading[id].push(cb);loading[id]=[cb];
@@ -74,10 +80,10 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
   app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;app.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));drawPpl()}));
   const bubble=(who,t)=>{if(who=='sys')return `<p class="ch-sys">${t}</p>`;if(who=='me')return `<div class="ch-m me"><span class="ch-ini">你</span><div><b>你</b><p>${esc(t)}</p></div></div>`;const p=S.P[cur];return `<div class="ch-m">${S.AV(p,42)}<div><b>${esc(p.n)}</b><p>${t}</p></div></div>`};
   const drawBox=()=>{const p=S.P[cur],d=DB()[cur];if(!p)return;
-    const tps=Object.keys(d.topics||{}).filter(k=>tmeta(k,d));
+    const tps=Object.keys(d.topics||{}).filter(k=>tmeta(k,d));if(!tps.some(k=>tgOf(k)==tg))tg=topic&&tps.includes(topic)?tgOf(topic):'idea';
     $('#chbox').innerHTML=`<div class="ch-head">${S.AV(p,56)}<div><h2>${esc(p.n)}</h2><small>${esc(p.en||'')} · ${esc(p.yr)} · ${esc(p.short||'')}</small></div></div>
      <div><div class="ch-log" aria-live="polite">${log.join('')}</div><div class="ch-opts"></div><form class="ch-in"><input placeholder="自己打字問${esc(p.n)}……" aria-label="輸入問題"><button>發送</button></form></div>
-     <div class="ch-side"><h4>話題</h4><div class="ch-tp">${tps.map(k=>`<button data-t="${k}" class="${topic==k?'on':''}">${tmeta(k,d).t}</button>`).join('')}</div>
+     <div class="ch-side"><h4>話題</h4><div class="ch-tg">${TG.filter(g=>tps.some(k=>tgOf(k)==g[0])).map(g=>`<button data-tg="${g[0]}" class="${tg==g[0]?'on':''}">${g[1]}<small>${tps.filter(k=>tgOf(k)==g[0]).length}</small></button>`).join('')}</div><input class="ch-tf" placeholder="搜尋話題……" aria-label="搜尋話題"><div class="ch-tp"></div>
       <h4>關於${esc(p.n)}</h4><p>${p.idea||''}</p><div class="ch-see"></div></div><p class="ch-note">對話為本站根據${esc(p.n)}的著作與思想撰寫的模擬，並非真實言論。</p>`;
     bindBox();drawOpts();scroll()};
   const scroll=()=>{const l=$('.ch-log');if(l)l.scrollTop=l.scrollHeight};
@@ -122,7 +128,15 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
       if(b.dataset.g=='others'){const os=others(topic);const o=app.querySelector('.ch-opts');o.innerHTML=os.map(id=>`<button data-sw="${id}">問${esc(S.P[id].n)}</button>`).join('')+'<button class="g" data-back>返回</button>';
         o.querySelectorAll('[data-sw]').forEach(x=>x.addEventListener('click',()=>switchTo(x.dataset.sw,topic)));o.querySelector('[data-back]').addEventListener('click',drawOpts)}});
     app.querySelector('.ch-in').addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input');const v=i.value.trim();if(!v||busy)return;i.value='';free(v)});
-    app.querySelectorAll('.ch-tp button').forEach(b=>b.addEventListener('click',()=>{if(busy)return;push(bubble('me',`我想和你談談「${tmeta(b.dataset.t,DB()[cur]).t}」。`));startTopic(b.dataset.t)}))};
+    app.querySelectorAll('.ch-tg button').forEach(b=>b.addEventListener('click',()=>{tg=b.dataset.tg;app.querySelectorAll('.ch-tg button').forEach(x=>x.classList.toggle('on',x===b));drawTp()}));
+    app.querySelector('.ch-tf').addEventListener('input',e=>{tq=e.target.value.trim().toLowerCase();drawTp()});
+    tq='';drawTp()};
+  const drawTp=()=>{const d=DB()[cur],box=app.querySelector('.ch-tp');if(!box||!d)return;
+    let ks=Object.keys(d.topics||{}).filter(k=>tmeta(k,d));
+    ks=tq?ks.filter(k=>{const m=tmeta(k,d);return (m.t+' '+(m.kw||[]).join(' ')).toLowerCase().includes(tq)}):ks.filter(k=>tgOf(k)==tg);
+    const isVs=!tq&&tg=='vs';box.classList.toggle('vs',isVs);
+    box.innerHTML=ks.length?ks.map(k=>{const m=tmeta(k,d);if(isVs){const o=S.P[k.slice(3)];return `<button data-t="${k}" class="${topic==k?'on':''}" title="${esc(m.t)}">${o?S.AV(o,22):''}<span>${esc(o?o.n:m.t)}</span></button>`}return `<button data-t="${k}" class="${topic==k?'on':''}">${esc(m.t)}</button>`}).join(''):'<p class="none">找不到相關話題。</p>';
+    box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(busy)return;push(bubble('me',`我想和你談談「${tmeta(b.dataset.t,DB()[cur]).t}」。`));startTopic(b.dataset.t)}))};
   const switchTo=(id,k)=>{const prev=cur&&S.P[cur];load(id,ok=>{if(!ok){alertBox(id);return}cur=id;log=[];node=null;topic=null;drawPpl();
       if(k){push(bubble('sys',`${prev?`剛才你和${prev.n}談到「${(TOP()[k]||{t:k}).t}」。`:''}現在你來到${S.P[id].n}面前。`));drawBox();startTopic(k)}else{drawBox();say(pick(DB()[id].hello)||'你好。')}})};
   const alertBox=id=>{$('#chbox').innerHTML=`<div class="ch-empty"><div><p style="color:#f2eee4">${esc(S.P[id].n)}的對話資料尚未準備好。</p><p>請先試其他哲學家。</p></div></div>`};

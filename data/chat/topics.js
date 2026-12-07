@@ -41,17 +41,17 @@ window.CHAT_PEOPLE=['socrates','plato','aristotle','epicurus','epictetus','augus
 
 /* 生活問題（由「生活」擴充檔撰寫） */
 Object.assign(window.CHAT_TOPICS,{
-exam_stress:{t:'考試與學業壓力',kw:['考試','溫習','壓力','成績','DSE','測驗','分數'],life:1},
-heartbreak:{t:'失戀與分手',kw:['失戀','分手','被拒絕','暗戀','前度'],life:1},
-career:{t:'選科與前途',kw:['選科','前途','職業','將來','大學','理想','夢想'],life:1},
-conflict:{t:'和朋友吵架',kw:['吵架','衝突','誤會','絕交','和好'],life:1},
-parents:{t:'父母的期望',kw:['父母期望','父母','爸爸','媽媽','家人反對'],life:1},
-loneliness:{t:'孤獨',kw:['孤獨','寂寞','沒有朋友','一個人','孤單'],life:1},
+exam_stress:{t:'考試與學業壓力',kw:['考試','溫習','溫書','壓力','成績','DSE','測驗','分數','默書','功課'],life:1},
+heartbreak:{t:'失戀與分手',kw:['失戀','分手','被拒絕','暗戀','前度','甩拖','分咗手','鍾意一個人','表白'],life:1},
+career:{t:'選科與前途',kw:['選科','前途','職業','將來','大學','理想','夢想','搵工','讀咩'],life:1},
+conflict:{t:'和朋友吵架',kw:['吵架','衝突','誤會','絕交','和好','嗌交','鬧交','反面','唔理我'],life:1},
+parents:{t:'父母的期望',kw:['父母期望','父母','爸爸','媽媽','家人反對','阿爸','阿媽','屋企人'],life:1},
+loneliness:{t:'孤獨',kw:['孤獨','寂寞','沒有朋友','無朋友','一個人','孤單','冇人理'],life:1},
 social_media:{t:'社交媒體',kw:['社交媒體','IG','讚好','手機','上網','網上','追蹤'],life:1},
-procrastination:{t:'拖延',kw:['拖延','懶','提不起勁','明天先做','專注'],life:1},
+procrastination:{t:'拖延',kw:['拖延','懶','提不起勁','明天先做','聽日先做','遲啲先做','專注','唔想做'],life:1},
 anger:{t:'憤怒',kw:['嬲','憤怒','生氣','發脾氣','火'],life:1},
 envy:{t:'妒忌與比較',kw:['妒忌','嫉妒','眼紅','羨慕','比較','不如人','比我好','比我叻','人哋好'],life:1},
-failure:{t:'失敗與挫折',kw:['失敗','挫折','做錯','後悔','輸了'],life:1},
-decision:{t:'難以做決定',kw:['決定','選擇困難','猶豫','兩難','怎樣選'],life:1}
+failure:{t:'失敗與挫折',kw:['失敗','挫折','做錯','後悔','輸了','肥佬','唔合格','考差'],life:1},
+decision:{t:'難以做決定',kw:['決定','選擇困難','猶豫','兩難','怎樣選','點揀','揀邊個'],life:1}
 });
 window.CHAT_PEOPLE.push('diogenes','seneca','marcus','boethius','pascal','leibniz','rousseau','hegel','schopenhauer','james','weil','heraclitus','huishi','xuanzang');

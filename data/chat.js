@@ -105,7 +105,7 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
     if(qb&&qs>=2)return say(pick(qb.r));
     let tk=null,ts=0;Object.keys(d.topics||{}).map(k=>[k,tmeta(k,d)]).filter(x=>x[1]).forEach(([k,v])=>{let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>ts){ts=s;tk=k}});
     if(best!=null&&bs>=.34&&ts<2){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
-    if(tk&&ts>=3)return startTopic(tk);
+    if(tk&&(ts>=3||(ts>=2&&window.CHAT_TOPICS?.[tk]?.life)))return startTopic(tk);
     const cb=(!tk||ts<3)?contentBest(cur,d,text):null;
     if(/你是誰|介紹|生平|你的一生|你自己/.test(text)&&d.about?.life)return startTopic('about:life');
     if(/著作|寫過|你的書|你寫的/.test(text)&&d.about?.works)return startTopic('about:works');

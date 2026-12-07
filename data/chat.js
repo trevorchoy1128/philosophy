@@ -103,7 +103,7 @@ V.dialogue={render:S=>{const ppl=(window.CHAT_PEOPLE||[]).filter(id=>S.P[id]);
     if(best!=null&&bs>=.6){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
     let qb=null,qs=0;(d.qa||[]).forEach(x=>{let s=0;(x.k||[]).forEach(w=>{if(t.includes(String(w).toLowerCase()))s+=String(w).length});if(x.q)s+=sim(text,x.q)*3;if(s>qs){qs=s;qb=x}});
     if(qb&&qs>=2)return say(pick(qb.r));
-    let tk=null,ts=0;Object.keys(d.topics||{}).map(k=>[k,tmeta(k,d)]).filter(x=>x[1]).forEach(([k,v])=>{let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>ts){ts=s;tk=k}});
+    let tk=null,ts=0;Object.keys(d.topics||{}).map(k=>[k,tmeta(k,d)]).filter(x=>x[1]).forEach(([k,v])=>{let s=0;v.kw.forEach(w=>{if(t.includes(w.toLowerCase()))s+=w.length});s+=sim(text,v.t)*2;if(s>0&&k===topic)s+=3;if(s>ts){ts=s;tk=k}});
     if(best!=null&&bs>=.34&&ts<2){const c=node.c[best];if(c.go)return startTopic(c.go);return goNode(c.n||{r:['……']})}
     if(tk&&(ts>=3||(ts>=2&&window.CHAT_TOPICS?.[tk]?.life)))return startTopic(tk);
     const cb=(!tk||ts<3)?contentBest(cur,d,text):null;
